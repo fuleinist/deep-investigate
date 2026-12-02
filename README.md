@@ -8,6 +8,10 @@
 <h1 align="center">deep-investigate</h1>
 
 <p align="center">
+  <img src="assets/brand/logo-8bit.png" alt="deep-investigate 8-bit logo: Sherlock Holmes striking Detective Conan's pointing pose" width="200">
+</p>
+
+<p align="center">
   <a href="LICENSE"><img alt="License: Apache 2.0" src="https://img.shields.io/badge/license-Apache--2.0-C9A227.svg"></a>
   <img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-1B2A38.svg">
   <img alt="Agent Skills" src="https://img.shields.io/badge/format-agent%20skills-1B2A38.svg">
