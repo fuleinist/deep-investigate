@@ -1,0 +1,21 @@
+{
+  "dimensions": {
+    "economic": [
+      "boom",
+      "flat",
+      "slump"
+    ],
+    "policy": [
+      "loose",
+      "tight"
+    ],
+    "elite": [
+      "low",
+      "high"
+    ]
+  },
+  "incompatible": [
+    "economic.boom|policy.tight",
+    "policy.loose|elite.high"
+  ]
+}

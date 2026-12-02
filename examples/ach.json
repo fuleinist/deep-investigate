@@ -1,0 +1,28 @@
+{
+  "hypotheses": [
+    "H_insider",
+    "H_supplier",
+    "H_null",
+    "H_deception"
+  ],
+  "evidence": [
+    {
+      "id": "E1 badge log",
+      "weight": 2,
+      "grades": {
+        "H_insider": "-",
+        "H_supplier": "+",
+        "H_null": "-"
+      }
+    },
+    {
+      "id": "E2 payment trace",
+      "weight": 1,
+      "grades": {
+        "H_insider": "+",
+        "H_supplier": "-",
+        "H_deception": "-"
+      }
+    }
+  ]
+}

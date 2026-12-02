@@ -1,0 +1,18 @@
+{
+  "thresholds": {
+    "k": 0.6,
+    "p": 0.7
+  },
+  "rules": [
+    {
+      "name": "R1",
+      "coverage_k": 0.82,
+      "confidence_p": 0.91
+    },
+    {
+      "name": "R2",
+      "coverage_k": 0.4,
+      "confidence_p": 0.95
+    }
+  ]
+}

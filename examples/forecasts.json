@@ -1,0 +1,35 @@
+{
+  "clusters": [
+    {
+      "name": "rupture",
+      "forecasts": [
+        {
+          "probability": 0.35,
+          "trace_quality": 1.0
+        },
+        {
+          "probability": 0.55,
+          "trace_quality": 0.6
+        }
+      ]
+    },
+    {
+      "name": "drift",
+      "forecasts": [
+        {
+          "probability": 0.25,
+          "trace_quality": 1.0
+        }
+      ]
+    },
+    {
+      "name": "reset",
+      "forecasts": [
+        {
+          "probability": 0.15,
+          "trace_quality": 0.8
+        }
+      ]
+    }
+  ]
+}

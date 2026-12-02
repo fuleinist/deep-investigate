@@ -1,0 +1,38 @@
+{
+  "laws": [
+    {
+      "name": "Supplier pressure predicts concessions",
+      "falsifiers": [
+        {
+          "type": "search",
+          "query": "supplier contract no pressure 2023",
+          "refuting_result": "concession without pressure",
+          "outcome": "passed"
+        },
+        {
+          "type": "quantitative",
+          "query": "regress concessions on pressure",
+          "refuting_result": "coefficient <= 0",
+          "outcome": "passed"
+        },
+        {
+          "type": "boundary",
+          "query": "monopoly supplier case",
+          "refuting_result": "concession with zero competition",
+          "outcome": "passed"
+        }
+      ]
+    },
+    {
+      "name": "Weak law",
+      "falsifiers": [
+        {
+          "type": "search",
+          "query": "x",
+          "refuting_result": "",
+          "outcome": "pending"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "constraints": [
+    [
+      "alibi_start",
+      "during",
+      "suspect_visit"
+    ],
+    [
+      "suspect_visit",
+      "before",
+      "theft"
+    ],
+    [
+      "theft",
+      "during",
+      "alibi_window"
+    ],
+    [
+      "alibi_window",
+      "before",
+      "suspect_visit"
+    ]
+  ]
+}

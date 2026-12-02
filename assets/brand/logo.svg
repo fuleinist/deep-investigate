@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 160" role="img" aria-label="deep-investigate">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F2D482"/>
+      <stop offset="45%" stop-color="#C9A227"/>
+      <stop offset="100%" stop-color="#8C6D12"/>
+    </linearGradient>
+    <linearGradient id="ink" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#22303C"/>
+      <stop offset="100%" stop-color="#121A22"/>
+    </linearGradient>
+  </defs>
+
+  <!-- lens ring -->
+  <circle cx="72" cy="72" r="46" fill="none" stroke="url(#gold)" stroke-width="7"/>
+  <circle cx="72" cy="72" r="34" fill="#FFFDF6" stroke="#E4D9B8" stroke-width="1.5"/>
+
+  <!-- evidence graph inside the lens -->
+  <g stroke="#8C6D12" stroke-width="2.4" fill="none" opacity="0.85">
+    <line x1="54" y1="86" x2="72" y2="58"/>
+    <line x1="72" y1="58" x2="92" y2="82"/>
+    <line x1="54" y1="86" x2="92" y2="82"/>
+  </g>
+  <circle cx="72" cy="58" r="7" fill="url(#gold)"/>
+  <circle cx="54" cy="86" r="5" fill="#22303C"/>
+  <circle cx="92" cy="82" r="5" fill="#22303C"/>
+
+  <!-- handle -->
+  <rect x="106" y="106" width="52" height="15" rx="7.5"
+        transform="rotate(45 106 106)" fill="url(#ink)"/>
+
+  <!-- wordmark -->
+  <text x="200" y="82" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif"
+        font-size="44" font-weight="700" letter-spacing="-0.5" fill="url(#ink)">deep-investigate</text>
+  <text x="202" y="112" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif"
+        font-size="14.5" font-weight="600" letter-spacing="3.1" fill="#8C6D12">FIVE-STAGE EPISTEMIC INVESTIGATION</text>
+</svg>

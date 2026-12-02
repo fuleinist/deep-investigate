@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 420" role="img" aria-label="deep-investigate: evidence-graded investigations for AI agents">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0D1620"/>
+      <stop offset="55%" stop-color="#16232F"/>
+      <stop offset="100%" stop-color="#0A1118"/>
+    </linearGradient>
+    <linearGradient id="goldB" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFE7A3"/>
+      <stop offset="50%" stop-color="#D4AE38"/>
+      <stop offset="100%" stop-color="#8C6D12"/>
+    </linearGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#D4AE38" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#D4AE38" stop-opacity="0.06"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#22313F" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1600" height="420" rx="0" fill="url(#bg)"/>
+  <rect width="1600" height="420" fill="url(#grid)" opacity="0.55"/>
+
+  <!-- evidence graph, right side -->
+  <g stroke="url(#fade)" stroke-width="2" fill="none">
+    <path d="M980 300 L1090 190 L1210 250 L1180 360 L1060 380 Z"/>
+    <path d="M1090 190 L1230 120 L1360 200 L1210 250"/>
+    <path d="M1230 120 L1300 60"/>
+    <path d="M980 300 L900 380"/>
+  </g>
+  <g fill="#D4AE38">
+    <circle cx="1090" cy="190" r="9"/>
+    <circle cx="1210" cy="250" r="7"/>
+    <circle cx="1230" cy="120" r="10"/>
+    <circle cx="1360" cy="200" r="6"/>
+    <circle cx="1300" cy="60" r="5"/>
+    <circle cx="980" cy="300" r="7"/>
+    <circle cx="1060" cy="380" r="5"/>
+    <circle cx="1180" cy="360" r="5"/>
+    <circle cx="900" cy="380" r="4"/>
+  </g>
+  <g fill="#8FA6B8" opacity="0.9">
+    <rect x="1400" y="120" width="70" height="26" rx="6"/>
+    <rect x="1400" y="170" width="110" height="26" rx="6"/>
+    <rect x="1400" y="220" width="86" height="26" rx="6"/>
+  </g>
+
+  <!-- lens -->
+  <g transform="translate(120,150)">
+    <circle cx="60" cy="60" r="52" fill="none" stroke="url(#goldB)" stroke-width="8"/>
+    <circle cx="60" cy="60" r="38" fill="#0A1118" stroke="#33475A" stroke-width="2"/>
+    <g stroke="#D4AE38" stroke-width="3" fill="none">
+      <line x1="40" y1="76" x2="60" y2="44"/>
+      <line x1="60" y1="44" x2="84" y2="72"/>
+      <line x1="40" y1="76" x2="84" y2="72"/>
+    </g>
+    <circle cx="60" cy="44" r="8" fill="url(#goldB)"/>
+    <circle cx="40" cy="76" r="6" fill="#C9D6E2"/>
+    <circle cx="84" cy="72" r="6" fill="#C9D6E2"/>
+    <rect x="100" y="100" width="58" height="17" rx="8.5" transform="rotate(45 100 100)" fill="#C9D6E2"/>
+  </g>
+
+  <!-- type -->
+  <text x="300" y="216" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif"
+        font-size="86" font-weight="700" letter-spacing="-1.5" fill="#F7FAFC">deep-investigate</text>
+  <text x="304" y="262" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif"
+        font-size="25" font-weight="500" fill="#9FB4C6">Evidence-graded investigations for AI agents</text>
+  <rect x="304" y="292" width="196" height="4" rx="2" fill="url(#goldB)"/>
+  <text x="304" y="344" font-family="ui-monospace, SFMono-Regular, Consolas, monospace"
+        font-size="19" fill="#7E93A6">5 stages  |  3 depth profiles  |  4 scripts  |  0 network calls</text>
+</svg>

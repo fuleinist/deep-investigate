@@ -1,0 +1,19 @@
+{
+  "events": {
+    "call": {
+      "start": 9,
+      "end": 10
+    },
+    "arrival": {
+      "start": 10,
+      "end": 11
+    }
+  },
+  "constraints": [
+    [
+      "call",
+      "meets",
+      "arrival"
+    ]
+  ]
+}

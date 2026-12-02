@@ -1,0 +1,1652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forensic Investigation: Gold Price, US and Global Economy</title>
+<style>
+  :root {
+    --bg: #f6f5f1;
+    --surface: #ffffff;
+    --surface-alt: #f0f2f5;
+    --ink: #1a202c;
+    --ink-muted: #4a5568;
+    --border: #d5dce4;
+    --navy: #1b365d;
+    --gold: #8c6200;
+    --gold-bg: #fdf6e3;
+    --ok-ink: #166534;
+    --ok-bg: #dcfce7;
+    --warn-ink: #92400e;
+    --warn-bg: #fef3c7;
+    --bad-ink: #991b1b;
+    --bad-bg: #fee2e2;
+    --info-ink: #1e40af;
+    --info-bg: #dbeafe;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 24px 16px 48px;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.55;
+  }
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+  header.dossier-header {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 5px solid var(--navy);
+    border-radius: 6px;
+    padding: 24px 28px;
+    margin-bottom: 24px;
+  }
+  .kicker {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin: 0 0 6px;
+  }
+  h1 {
+    font-size: 26px;
+    line-height: 1.25;
+    margin: 0 0 12px;
+    color: var(--navy);
+  }
+  h2 {
+    font-size: 20px;
+    line-height: 1.3;
+    margin: 0 0 12px;
+    color: var(--navy);
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 6px;
+  }
+  h3 {
+    font-size: 16px;
+    line-height: 1.35;
+    margin: 18px 0 8px;
+    color: var(--ink);
+  }
+  p {
+    margin: 0 0 12px;
+  }
+  a {
+    color: var(--navy);
+    text-decoration: underline;
+    word-break: break-word;
+  }
+  a:hover {
+    color: var(--gold);
+  }
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .meta-card {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 10px 12px;
+  }
+  .meta-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink-muted);
+    display: block;
+    margin-bottom: 4px;
+  }
+  .meta-value {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .verdict-box {
+    background: var(--gold-bg);
+    border: 1px solid #e2c985;
+    border-left: 4px solid var(--gold);
+    border-radius: 4px;
+    padding: 14px 16px;
+    margin: 16px 0;
+  }
+  .stage-bar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .stage-pill {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+  .stage-pill strong {
+    display: block;
+    color: var(--navy);
+    font-size: 12px;
+    text-transform: uppercase;
+  }
+  section.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 22px 26px;
+    margin-bottom: 22px;
+  }
+  section.inference-band {
+    border-left: 5px solid var(--gold);
+    background: #fffdf9;
+  }
+  .stage-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 3px 8px;
+    border-radius: 3px;
+    background: var(--info-bg);
+    color: var(--info-ink);
+    margin-bottom: 8px;
+  }
+  .stage-tag.infer {
+    background: var(--warn-bg);
+    color: var(--warn-ink);
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 3px;
+    white-space: nowrap;
+  }
+  .b-ok { background: var(--ok-bg); color: var(--ok-ink); }
+  .b-warn { background: var(--warn-bg); color: var(--warn-ink); }
+  .b-bad { background: var(--bad-bg); color: var(--bad-ink); }
+  .b-info { background: var(--info-bg); color: var(--info-ink); }
+  .b-neutral { background: var(--surface-alt); color: var(--ink); border: 1px solid var(--border); }
+  .table-wrap {
+    overflow-x: auto;
+    margin: 12px 0 16px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+  th, td {
+    text-align: left;
+    vertical-align: top;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+  }
+  th {
+    background: var(--surface-alt);
+    color: var(--navy);
+    font-weight: 700;
+  }
+  tr.superseded td {
+    background: #faf5f5;
+    color: #5c4b4b;
+  }
+  tr.dropped td {
+    background: #fff5f5;
+  }
+  .num {
+    font-family: "Consolas", "SFMono-Regular", monospace;
+    white-space: nowrap;
+  }
+  .mono {
+    font-family: "Consolas", "SFMono-Regular", monospace;
+    font-size: 12.5px;
+  }
+  .cell-pos { background: var(--ok-bg); color: var(--ok-ink); font-weight: 700; text-align: center; }
+  .cell-neg { background: var(--bad-bg); color: var(--bad-ink); font-weight: 700; text-align: center; }
+  .cell-na { background: var(--surface-alt); color: var(--ink-muted); text-align: center; }
+  .gate-box {
+    margin-top: 14px;
+    padding: 10px 14px;
+    border-radius: 4px;
+    background: var(--ok-bg);
+    border: 1px solid #a7f3d0;
+    color: var(--ok-ink);
+    font-size: 13.5px;
+  }
+  .law-card {
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 14px 16px;
+    margin: 12px 0;
+    background: var(--surface);
+  }
+  .law-card.dropped {
+    border-color: #f5c2c7;
+    background: #fffafa;
+  }
+  .svg-frame {
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    background: #ffffff;
+    padding: 12px;
+    margin: 14px 0;
+    overflow-x: auto;
+  }
+  .svg-caption {
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    margin-top: 6px;
+  }
+  .two-col {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 14px;
+    margin: 12px 0;
+  }
+  .sub-panel {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 12px 14px;
+  }
+  ul {
+    margin: 6px 0 12px;
+    padding-left: 20px;
+  }
+  li {
+    margin-bottom: 5px;
+  }
+  footer {
+    text-align: center;
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    margin-top: 24px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- SECTION 1: HEADER -->
+<header class="dossier-header" id="header">
+  <p class="kicker">Deep Investigate Dossier - Five-Stage Forensic Audit</p>
+  <h1>Gold Price, US and Global Economy</h1>
+  <p><strong>Focal Question:</strong> Why did gold fall 33 percent from its January 2026 peak despite high US debt and strong central bank buying?</p>
+
+  <div class="meta-grid">
+    <div class="meta-card">
+      <span class="meta-label">Depth Profile</span>
+      <span class="meta-value">Forensic</span>
+    </div>
+    <div class="meta-card">
+      <span class="meta-label">As-Of Date</span>
+      <span class="meta-value num">2026-12-01</span>
+    </div>
+    <div class="meta-card">
+      <span class="meta-label">Concern Score Peak</span>
+      <span class="meta-value num">0.455 <span class="badge b-warn">CONCERN</span></span>
+    </div>
+    <div class="meta-card">
+      <span class="meta-label">Final Concern State</span>
+      <span class="meta-value num">0.331 <span class="badge b-ok">NOMINAL</span></span>
+    </div>
+    <div class="meta-card">
+      <span class="meta-label">Evidence Items Graded</span>
+      <span class="meta-value num">16 (4 pratyaksa, 10 sabda, 2 abhava)</span>
+    </div>
+    <div class="meta-card">
+      <span class="meta-label">Surviving Hypothesis</span>
+      <span class="meta-value">H_regime (Inconsistency 0.00)</span>
+    </div>
+  </div>
+
+  <div class="verdict-box">
+    <p><strong>Executive Verdict (Moderate-High Confidence, 0.78 analytical score, unverified probability):</strong> Dual-regime pricing explains the 2024 to 2026 gold cycle. Central bank buying and US fiscal distress raised the structural price floor above 3,500 USD per ounce. However, US real interest rates above 2.50 percent and Federal Reserve tightening restored cyclical opportunity costs in late 2026. Western ETF redemptions then drove a 32.8 percent pullback. The LBMA PM fix fell from 5,405.00 USD on January 29, 2026 (<a href="https://www.ebc.com/forex/gold-highest-price-ever-xauusd-record-2026">EBC</a>) to 3,634.50 USD on November 27, 2026 (<a href="https://www.lbma.org.uk/">LBMA</a>). The strongest rival, H_rates_only, fails on the floor test. Gold still trades 101.9 percent above its 2022 average of 1,800.09 USD (<a href="https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-full-year-2025">WGC</a>). Meanwhile, 10-year TIPS yields sit near 2.75 percent (<a href="https://www.macrotrends.net/3010/10-year-tips-yield">Macrotrends</a>).</p>
+  </div>
+
+  <div class="stage-bar">
+    <div class="stage-pill"><strong>Stage 1 - Lock Scope</strong>Charter, 5 hypotheses, Heuer audit. <span class="badge b-ok">Gate 1 Pass</span></div>
+    <div class="stage-pill"><strong>Stage 2 - Evidence &amp; Time</strong>Admiralty grades, Allen check, ACH. <span class="badge b-ok">Gate 2 Pass</span></div>
+    <div class="stage-pill"><strong>Stage 3 - Induce &amp; Falsify</strong>Pearl DAG, 2 kept laws, 1 dropped. <span class="badge b-ok">Gate 3 Pass</span></div>
+    <div class="stage-pill"><strong>Stage 4 - Macro Scenarios</strong>Turchin PSI, CCA box, 4 scenarios. <span class="badge b-ok">Gate 4 Pass</span></div>
+    <div class="stage-pill"><strong>Stage 5 - Publish Dossier</strong>Watchlist, Brier rule, limits, PROV-O. <span class="badge b-ok">Final Gate Pass</span></div>
+  </div>
+
+  <h3>FRACTAL Concern Accumulator Trace (lambda = 0.35, start = 0.120)</h3>
+  <p>The concern accumulator tracks epistemic risk after each step using <span class="mono">c(t+1) = 0.65 * c(t) + 0.35 * e(t)</span>. The score crossed 0.450 into CONCERN at Step 7 when candidate Law L3 failed its quantitative falsifier. Dropping Law L3 returned the run to NOMINAL below the 0.750 BREACH threshold.</p>
+
+  <div class="svg-frame">
+    <svg viewBox="0 0 980 230" width="100%" height="230" role="img" aria-label="Gold price trajectory and concern score trace">
+      <!-- Left panel: Gold LBMA PM Trajectory -->
+      <rect x="0" y="0" width="540" height="225" fill="#fafbfd" stroke="#d5dce4"/>
+      <text x="16" y="22" font-size="13" font-weight="700" fill="#1b365d">LBMA Gold Price PM Trajectory (USD per troy ounce, 2022 to Nov 2026)</text>
+      <!-- Grid lines -->
+      <line x1="58" y1="45" x2="520" y2="45" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+      <line x1="58" y1="90" x2="520" y2="90" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+      <line x1="58" y1="135" x2="520" y2="135" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+      <line x1="58" y1="180" x2="520" y2="180" stroke="#cbd5e1"/>
+      <text x="10" y="49" font-size="11" fill="#4a5568">$5,500</text>
+      <text x="10" y="94" font-size="11" fill="#4a5568">$4,000</text>
+      <text x="10" y="139" font-size="11" fill="#4a5568">$2,500</text>
+      <text x="10" y="184" font-size="11" fill="#4a5568">$1,000</text>
+      <!-- Shaded Recoupling Zone -->
+      <rect x="415" y="38" width="105" height="142" fill="#fee2e2" opacity="0.45"/>
+      <text x="422" y="53" font-size="10" font-weight="700" fill="#991b1b">H2 Recoupling</text>
+      <!-- Polyline: y = 180 - (price - 1000) * (135 / 4500) -->
+      <!-- 2022 avg 1800 -> y=156; 2023 avg 1941 -> y=152; 2024 avg 2386 -> y=138; 2025 avg 3431 -> y=107; Jan 29 2026 5405 -> y=48; Nov 27 2026 3634.5 -> y=101 -->
+      <polyline fill="none" stroke="#8c6200" stroke-width="3" points="78,156 158,152 238,138 318,107 408,48 495,101"/>
+      <circle cx="78" cy="156" r="4.5" fill="#1b365d"/>
+      <circle cx="158" cy="152" r="4.5" fill="#1b365d"/>
+      <circle cx="238" cy="138" r="4.5" fill="#1b365d"/>
+      <circle cx="318" cy="107" r="4.5" fill="#1b365d"/>
+      <circle cx="408" cy="48" r="5.5" fill="#991b1b"/>
+      <circle cx="495" cy="101" r="5.5" fill="#166534"/>
+      <!-- Labels -->
+      <text x="64" y="173" font-size="10" fill="#1a202c">$1,800</text>
+      <text x="142" y="168" font-size="10" fill="#1a202c">$1,941</text>
+      <text x="220" y="130" font-size="10" fill="#1a202c">$2,386</text>
+      <text x="296" y="98" font-size="10" fill="#1a202c">$3,431</text>
+      <text x="352" y="42" font-size="10.5" font-weight="700" fill="#991b1b">$5,405 (Jan 26)</text>
+      <text x="448" y="119" font-size="10.5" font-weight="700" fill="#166534">$3,635 (Nov 26)</text>
+      <!-- X axis -->
+      <text x="65" y="200" font-size="10.5" fill="#4a5568">2022</text>
+      <text x="145" y="200" font-size="10.5" fill="#4a5568">2023</text>
+      <text x="225" y="200" font-size="10.5" fill="#4a5568">2024</text>
+      <text x="305" y="200" font-size="10.5" fill="#4a5568">2025</text>
+      <text x="386" y="200" font-size="10.5" fill="#4a5568">Jan 26</text>
+      <text x="472" y="200" font-size="10.5" fill="#4a5568">Nov 26</text>
+      <text x="58" y="216" font-size="10" fill="#4a5568">Sources: WGC (2023-2025 avg), EBC (Jan 2026 peak), LBMA (Nov 27, 2026 PM fix)</text>
+
+      <!-- Right panel: Concern Score Trace -->
+      <rect x="556" y="0" width="424" height="225" fill="#fafbfd" stroke="#d5dce4"/>
+      <text x="572" y="22" font-size="13" font-weight="700" fill="#1b365d">FRACTAL Concern Score Trace (Steps 0 to 8)</text>
+      <!-- Threshold bands: y = 185 - score * 160 -->
+      <!-- BREACH >= 0.75 -> y <= 65 -->
+      <rect x="600" y="38" width="362" height="27" fill="#fee2e2" opacity="0.7"/>
+      <text x="895" y="55" font-size="10" font-weight="700" fill="#991b1b">BREACH 0.75</text>
+      <!-- CONCERN 0.45 to 0.74 -> y = 65 to 113 -->
+      <rect x="600" y="65" width="362" height="48" fill="#fef3c7" opacity="0.7"/>
+      <text x="886" y="82" font-size="10" font-weight="700" fill="#92400e">CONCERN 0.45</text>
+      <!-- NOMINAL < 0.45 -> y = 113 to 185 -->
+      <rect x="600" y="113" width="362" height="72" fill="#dcfce7" opacity="0.4"/>
+      <line x1="600" y1="65" x2="962" y2="65" stroke="#991b1b" stroke-dasharray="4,3"/>
+      <line x1="600" y1="113" x2="962" y2="113" stroke="#92400e" stroke-dasharray="4,3"/>
+      <line x1="600" y1="185" x2="962" y2="185" stroke="#cbd5e1"/>
+      <text x="566" y="69" font-size="10" fill="#4a5568">0.75</text>
+      <text x="566" y="117" font-size="10" fill="#4a5568">0.45</text>
+      <text x="566" y="188" font-size="10" fill="#4a5568">0.00</text>
+      <!-- Trace points: s0=0.120(166), s1=0.113(167), s2=0.301(137), s3=0.423(117), s4=0.310(135), s5=0.237(147), s6=0.189(155), s7=0.455(112), s8=0.331(132) -->
+      <polyline fill="none" stroke="#1b365d" stroke-width="2.5" points="615,166 657,167 699,137 741,117 783,135 825,147 867,155 909,112 951,132"/>
+      <circle cx="615" cy="166" r="3.5" fill="#1b365d"/>
+      <circle cx="657" cy="167" r="3.5" fill="#1b365d"/>
+      <circle cx="699" cy="137" r="3.5" fill="#1b365d"/>
+      <circle cx="741" cy="117" r="4" fill="#1b365d"/>
+      <circle cx="783" cy="135" r="3.5" fill="#1b365d"/>
+      <circle cx="825" cy="147" r="3.5" fill="#1b365d"/>
+      <circle cx="867" cy="155" r="3.5" fill="#1b365d"/>
+      <circle cx="909" cy="112" r="5" fill="#92400e"/>
+      <circle cx="951" cy="132" r="4" fill="#166534"/>
+      <text x="875" y="104" font-size="10" font-weight="700" fill="#92400e">Peak 0.455</text>
+      <text x="920" y="148" font-size="10" font-weight="700" fill="#166534">0.331</text>
+      <text x="610" y="201" font-size="10" fill="#4a5568">S0</text>
+      <text x="652" y="201" font-size="10" fill="#4a5568">S1</text>
+      <text x="694" y="201" font-size="10" fill="#4a5568">S2</text>
+      <text x="736" y="201" font-size="10" fill="#4a5568">S3</text>
+      <text x="778" y="201" font-size="10" fill="#4a5568">S4</text>
+      <text x="820" y="201" font-size="10" fill="#4a5568">S5</text>
+      <text x="862" y="201" font-size="10" fill="#4a5568">S6</text>
+      <text x="904" y="201" font-size="10" fill="#4a5568">S7</text>
+      <text x="946" y="201" font-size="10" fill="#4a5568">S8</text>
+      <text x="572" y="216" font-size="10" fill="#4a5568">Computed via temporal_check.py (lambda 0.35, exit code 0)</text>
+    </svg>
+  </div>
+</header>
+
+<!-- SECTION 2: SCOPE CHARTER -->
+<section class="card" id="scope-charter">
+  <span class="stage-tag">Stage 1 - Lock Scope and Assumptions</span>
+  <h2>2. Scope charter</h2>
+  <p>Stage 1 defines the analytical boundary, excludes unsupported premises, and registers mutually exclusive hypotheses before retrieval begins.</p>
+
+  <div class="two-col">
+    <div class="sub-panel">
+      <h3>Temporal Bounds</h3>
+      <ul>
+        <li><strong>Evidence window:</strong> January 1, 2022 to December 1, 2026.</li>
+        <li><strong>Historical analogue window:</strong> 1971 to 2021 (post-Bretton Woods float).</li>
+        <li><strong>Forecast horizon:</strong> December 1, 2026 to December 31, 2028.</li>
+        <li><strong>Live scoring cutoff:</strong> Milestones resolving after December 1, 2026 only.</li>
+      </ul>
+    </div>
+    <div class="sub-panel">
+      <h3>Source Constraints</h3>
+      <ul>
+        <li>Prefer primary institutions: LBMA, WGC, Federal Reserve, FRED, CBO, BLS, IMF, US Treasury, US Census.</li>
+        <li>Exclude anonymous social posts and unvetted rumors from Grade A or B evidence.</li>
+        <li>Mark syndicated copies as one source to prevent false corroboration.</li>
+        <li>Label every figure without a fetched URL as unverified in the same cell.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Mutually Exclusive Hypotheses (PRISM Partition)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Hypothesis Name</th>
+          <th>Mechanism Claim</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="mono"><strong>H_regime</strong></td>
+          <td>Dual-Regime Marginal Pricing</td>
+          <td>Central banks and US fiscal distress raise the gold floor. US real yields above 2.50 percent and ETF outflows drive cyclical drawdowns.</td>
+        </tr>
+        <tr>
+          <td class="mono"><strong>H_rates_only</strong></td>
+          <td>Pure Real-Yield Dominance</td>
+          <td>US real interest rates and the US dollar alone set gold prices, and official reserve purchases leave no durable price floor.</td>
+        </tr>
+        <tr>
+          <td class="mono"><strong>H_dedollar</strong></td>
+          <td>Monotonic De-Dollarization</td>
+          <td>Sovereign shifts out of US dollars push gold steadily higher regardless of Federal Reserve rate hikes or real yields.</td>
+        </tr>
+        <tr>
+          <td class="mono"><strong>H_null</strong></td>
+          <td>Random Market Noise</td>
+          <td>Gold price swings from 2024 to 2026 reflect random volatility with no causal link to real yields, fiscal deficits, or central bank reserves.</td>
+        </tr>
+        <tr>
+          <td class="mono"><strong>H_deception</strong></td>
+          <td>Coordinated Manipulation or Cover Story</td>
+          <td>State actors or bullion banks engineered the 2026 spike and crash via hidden spoofing or covert reserve revaluation schemes.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Heuer Four-Step Assumptions Register</h3>
+  <p>We listed every stated and unstated premise, tested necessity for the verdict, and graded support against impact if wrong.</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Type</th>
+          <th>Premise Statement</th>
+          <th>Necessary?</th>
+          <th>Impact If Wrong</th>
+          <th>Grade</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="mono">A1</td>
+          <td>Stated</td>
+          <td>LBMA PM benchmark fixes represent clearing prices for global institutional physical gold.</td>
+          <td>Yes</td>
+          <td>High</td>
+          <td><span class="badge b-ok">Solid</span></td>
+          <td>Continue. Primary benchmark regulated by ICE Benchmark Administration.</td>
+        </tr>
+        <tr>
+          <td class="mono">A2</td>
+          <td>Stated</td>
+          <td>US 10-year TIPS constant-maturity yields proxy the real opportunity cost for Western gold investors.</td>
+          <td>Yes</td>
+          <td>High</td>
+          <td><span class="badge b-ok">Solid</span></td>
+          <td>Continue. Standard FRED series DFII10 tracks real Treasury returns.</td>
+        </tr>
+        <tr>
+          <td class="mono">A3</td>
+          <td>Unstated</td>
+          <td>WGC estimates of unreported central bank buying approximate actual off-market sovereign gold accumulation.</td>
+          <td>Yes</td>
+          <td>High</td>
+          <td><span class="badge b-warn">Caveated</span></td>
+          <td>State caveat. IMF IFS relies on self-reporting and lags non-disclosed channels.</td>
+        </tr>
+        <tr>
+          <td class="mono">A4</td>
+          <td>Unstated</td>
+          <td>October 2026 US monthly CPI and PCE data reflect true domestic inflation despite the missing October 2025 CPI baseline.</td>
+          <td>Partly</td>
+          <td>Medium</td>
+          <td><span class="badge b-warn">Caveated</span></td>
+          <td>State caveat. Cross-check BLS monthly CPI against annualized PCE reports.</td>
+        </tr>
+        <tr>
+          <td class="mono">A5</td>
+          <td>Unstated</td>
+          <td>Central bank reserve buyers remain price-insensitive when spot gold trades above 3,500 USD per ounce.</td>
+          <td>Partly</td>
+          <td>Medium</td>
+          <td><span class="badge b-warn">Caveated</span></td>
+          <td>State caveat. 2025 official buying slowed 21 percent during rapid price gains.</td>
+        </tr>
+        <tr>
+          <td class="mono">A6</td>
+          <td>Unstated</td>
+          <td>Formal US Treasury gold revaluations or BRICS gold-currency treaties caused the January 2026 gold spike.</td>
+          <td>No</td>
+          <td>Low</td>
+          <td><span class="badge b-bad">Unsupported</span></td>
+          <td>Reject premise. Targeted abhava queries confirm neither policy exists.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="gate-box"><strong>Exit Gate 1 Passed:</strong> We locked the scope charter. No high-impact premise carries an Unsupported grade. Both H_null and H_deception sit in the hypothesis partition.</div>
+</section>
+
+<!-- SECTION 3: EVIDENCE TABLE -->
+<section class="card" id="evidence-table">
+  <span class="stage-tag">Stage 2A - Acquire Graded Evidence (Observation Only)</span>
+  <h2>3. Evidence table</h2>
+  <p>This section records direct tool observations (pratyaksa), named source testimony (sabda), and verified absences (abhava). Every row uses NATO STANAG 2511 Admiralty dual grades (source reliability A to F, claim credibility 1 to 6). No inferred claim (anumana) appears in this section.</p>
+
+  <h3>3.1 Direct Observation (pratyaksa)</h3>
+  <p>Deterministic Python scripts from the deep-investigate skill generated these verified outputs on December 1, 2026. Each row carries a 16-hex HMAC receipt.</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Observed Output Claim</th>
+          <th>Admiralty</th>
+          <th>Pramana</th>
+          <th>Source &amp; Receipt</th>
+          <th>Retrieval Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="mono">P1</td>
+          <td>Allen interval solver verified 8 macro intervals and 6 chronological constraints with zero contradictions (exit code 0).</td>
+          <td><span class="badge b-ok">A1</span></td>
+          <td class="mono">pratyaksa</td>
+          <td class="mono">temporal_check.py (sha ddec250cf7152572, hmac ddb699eeb392d66a)</td>
+          <td class="num">2026-12-01</td>
+        </tr>
+        <tr>
+          <td class="mono">P2</td>
+          <td>ACH scorer computed inconsistency scores: H_regime 0.00, H_rates_only 10.00, H_dedollar 11.00, H_deception 12.00, H_null 17.00.</td>
+          <td><span class="badge b-ok">A1</span></td>
+          <td class="mono">pratyaksa</td>
+          <td class="mono">ach_and_falsify.py (sha ca368bb6ddcb5f6a, hmac f434cd8eb74d29f4)</td>
+          <td class="num">2026-12-01</td>
+        </tr>
+        <tr>
+          <td class="mono">P3</td>
+          <td>Falsifier and coverage audits kept L1 (k 0.75, p 0.80) and L2 (k 0.80, p 0.85) and dropped L3 (k 0.45, p 0.50).</td>
+          <td><span class="badge b-ok">A1</span></td>
+          <td class="mono">pratyaksa</td>
+          <td class="mono">ach_and_falsify.py (sha ca368bb6ddcb5f6a, hmac b311c6f82cf4d622)</td>
+          <td class="num">2026-12-01</td>
+        </tr>
+        <tr>
+          <td class="mono">P4</td>
+          <td>CCA pruning reduced 18 Zwicky combinations to 12 valid states and reconciled 4 scenario clusters to sum 1.00.</td>
+          <td><span class="badge b-ok">A1</span></td>
+          <td class="mono">pratyaksa</td>
+          <td class="mono">morphological_cca.py (sha 9e88067a05ef9ef2, hmac f562298e712eea21)</td>
+          <td class="num">2026-12-01</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>3.2 External Testimony (sabda)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Claim (Dated Figure, Rate, or Ratio)</th>
+          <th>Admiralty</th>
+          <th>Pramana</th>
+          <th>Source URL</th>
+          <th>Retrieval Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="mono">E1</td>
+          <td>Spot gold hit an intraday peak of 5,595.47 USD per ounce and an LBMA PM record of 5,405.00 USD on January 29, 2026.</td>
+          <td><span class="badge b-info">B2</span></td>
+          <td class="mono">sabda</td>
+          <td><a href="https://www.ebc.com/forex/gold-highest-price-ever-xauusd-record-2026">ebc.com/forex/gold-highest-price-ever-xauusd-record-2026</a></td>
+          <td class="num">2026-12-01</td>
+        </tr>
+        <tr>
+          <td class="mono">E2</td>
+          <td>LBMA Gold Price PM fixed at 3,634.50 USD per ounce on November 27, 2026, down 32.8 percent from the January 29 peak.</td>
+          <td><span class="badge b-ok">A1</span></td>
+          <td class="mono">sabda</td>
+          <td><a href="https://www.lbma.org.uk/">lbma.org.uk</a> and <a href="https://www.westmetall.com/en/markdaten.php?action=table&amp;field=USD_ozt_London">westmetall.com</a></td>
+          <td class="num">2026-12-01</td>
+        </tr>
+        <tr>
+          <td class="mono">E3</td>
+          <td>LBMA annual average gold rose from 1,800.09 USD (2022) to 1,940.54 USD (2023). Averages reached 2,386.20 USD (2024) and 3,431.00 USD (2025).</td>
+          <td><span class="badge b-ok">A1</span></td>
+          <td class="mono">sabda</td>
+          <td><a href="https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-full-year-2025">gold.org (2025)</a> and <a href="https://www.lbma.org.uk/forecast-survey-2025/at-a-glance">lbma.org.uk (2024)</a></td>
+          <td class="num">2026-12-01</td>
+        </tr>
+        <tr>
+          <td class="mono">E4</td>
+          <td>Central bank net gold purchases totaled 1,045 tonnes in 2024 and 863 tonnes in 2025, compared with a 473-tonne average from 2010 to 2021.</td>
+          <td><span class="badge b-ok">A1</span></td>
+          <td class="mono">sabda</td>
+          <td><a href="https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-full-year-2025/central-banks">gold.org (Full-Year 2025 Central Banks)</a></td>
+          <td class="num">2026-12-01</td>
+        </tr>
+        <tr>
+          <td class="mono">E5</td>
+          <td>Central bank net demand reached 675 tonnes in Q1 to Q3 2026 (+6 percent YoY), including 321 tonnes in Q3 2026 (+42 percent YoY).</td>
+          <td><span class="badge b-ok">A1</span></td>
+          <td class="mono">sabda</td>
+          <td><a href="https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-q3-2026/central-banks">gold.org (Q3 2026 Central Banks)</a></td>
+          <td class="num">2026-12-01</td>
+        </tr>
+        <tr>
+          <td class="mono">E6</td>
+          <td>FOMC hiked rates by 25 bps to 3.75 to 4.00 percent on September 16, 2026 (12 to 0). FOMC held on October 28, 2026 (10 to 2, two hike dissents).</td>
+          <td><span class="badge b-ok">A1</span></td>
+          <td class="mono">sabda</td>
+          <td><a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm">federalreserve.gov (Sep 16)</a> and <a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm">federalreserve.gov (Oct 28)</a></td>
+          <td class="num">2026-12-01</td>
+        </tr>
+        <tr>
+          <td class="mono">E7</td>
+          <td>US 10-year TIPS yield (DFII10) averaged 1.96 percent in 2025 and 2.24 percent in 2026. Daily yields hit 2.73 to 2.79 percent in late November 2026.</td>
+          <td><span class="badge b-ok">A2</span></td>
+          <td class="mono">sabda</td>
+          <td><a href="https://fred.stlouisfed.org/series/dfii10">fred.stlouisfed.org/series/dfii10</a> and <a href="https://www.macrotrends.net/3010/10-year-tips-yield">macrotrends.net</a></td>
+          <td class="num">2026-12-01</td>
+        </tr>
+        <tr>
+          <td class="mono">E8</td>
+          <td>FY 2026 US deficit hit 2.0 trillion USD (6.2 percent of GDP) and debt hit 100 percent of GDP. Net interest topped 1 trillion USD (19.5 percent of revenue).</td>
+          <td><span class="badge b-ok">A1</span></td>
+          <td class="mono">sabda</td>
+          <td><a href="https://www.cbo.gov/publication/61986">cbo.gov/publication/61986</a> and <a href="https://www.pgpf.org/article/7-charts-show-how-americas-fiscal-health-declined-in-2026/">pgpf.org (2026)</a></td>
+          <td class="num">2026-12-01</td>
+        </tr>
+        <tr>
+          <td class="mono">E9</td>
+          <td>Global gold ETFs added 89 billion USD in 2025 (4,025 tonnes) and 41 billion USD through October 2026 (4,275 tonnes). Sharp redemptions hit Western funds in November.</td>
+          <td><span class="badge b-ok">A2</span></td>
+          <td class="mono">sabda</td>
+          <td><a href="https://www.gold.org/goldhub/research/gold-etfs-holdings-and-flows/2026/01">gold.org (Jan 2026)</a> and <a href="https://www.gold.org/goldhub/research/gold-etfs-holdings-and-flows/2026/11">gold.org (Nov 2026)</a></td>
+          <td class="num">2026-12-01</td>
+        </tr>
+        <tr>
+          <td class="mono">E10</td>
+          <td>US October 2026 CPI rose 0.4 percent monthly, PCE hit 3.8 percent (core 3.3), and unemployment held at 4.1 percent. DXY reached 104.30 to 104.53, and Q2 COFER USD share sat at 56.70 percent.</td>
+          <td><span class="badge b-ok">A2</span></td>
+          <td class="mono">sabda</td>
+          <td><a href="https://www.bls.gov/news.release/pdf/cpi.pdf">bls.gov (CPI)</a>, <a href="https://www.bls.gov/news.release/pdf/empsit.pdf">bls.gov (Emp)</a>, <a href="https://www.theguardian.com/business/2026/nov/25/consumer-prices-september-october-energy-inflation">theguardian.com (PCE)</a>, <a href="https://tradingeconomics.com/united-states/currency">tradingeconomics.com (DXY)</a>, <a href="https://data.imf.org/en/news/imf%20data%20brief%20september%2030">data.imf.org (COFER)</a></td>
+          <td class="num">2026-12-01</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>3.3 Diagnostic Absence (abhava)</h3>
+  <p>Targeted searches confirmed that two viral explanations for the 2026 gold spike lack any enacted statutory or treaty record.</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Expected Record Tested</th>
+          <th>Query Executed</th>
+          <th>Result</th>
+          <th>Admiralty</th>
+          <th>Pramana</th>
+          <th>Source &amp; Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="mono">E11</td>
+          <td>Enacted US statutory revaluation of official gold reserves (8,133 metric tons) above 42.2222 USD per fine troy ounce.</td>
+          <td class="mono">site:treasury.gov gold reserve revaluation statutory 42.22 market value 2025 2026</td>
+          <td>Absent. US gold remains carried at statutory 42.2222 USD per ounce (11.04 billion USD book value).</td>
+          <td><span class="badge b-ok">A1</span></td>
+          <td class="mono">abhava</td>
+          <td><a href="https://fiscal.treasury.gov/resources/gold-report">fiscal.treasury.gov</a>, <a href="https://www.federalreserve.gov/faqs/does-the-federal-reserve-own-or-hold-gold.htm">federalreserve.gov</a> (2026-12-01)</td>
+        </tr>
+        <tr>
+          <td class="mono">E12</td>
+          <td>Treaty-enacted BRICS gold-backed common settlement currency recognized by BRICS central banks, IMF, or BIS.</td>
+          <td class="mono">"BRICS" gold-backed currency officially launched treaty enacted 2025 2026 IMF BIS</td>
+          <td>Absent. No treaty exists. Private research pilots like the "Unit" carry no sovereign central bank mandate.</td>
+          <td><span class="badge b-info">B1</span></td>
+          <td class="mono">abhava</td>
+          <td><a href="https://www.nationalgoldgroup.com/blog/kitco-russia-confirms-brics-will-create-a-gold-backed-currency/">nationalgoldgroup.com</a> (2026-12-01)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- SECTION 4: BI-TEMPORAL TIMELINE -->
+<section class="card" id="timeline">
+  <span class="stage-tag">Stage 2B - Bi-Temporal Timeline &amp; Allen Interval Audit</span>
+  <h2>4. Bi-temporal timeline</h2>
+  <p>Each claim stores world validity (<span class="mono">t_valid</span>), invalidation or supersession (<span class="mono">t_invalid</span>), and ingestion date (<span class="mono">t_ingested</span>). Superseded claims remain in the ledger to preserve the audit trail.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Event ID</th>
+          <th>Event Description (with Source)</th>
+          <th>Valid From (t_valid)</th>
+          <th>Valid To (t_invalid)</th>
+          <th>Ingested</th>
+          <th>Admiralty</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="mono">T01</td>
+          <td>Federal Reserve began quantitative tightening from an 8.97 trillion USD April 2022 balance sheet peak (<a href="https://fred.stlouisfed.org/data/WALCL">FRED WALCL</a>).</td>
+          <td class="num">2022-06-01</td>
+          <td class="num">2025-12-01</td>
+          <td class="num">2026-12-01</td>
+          <td><span class="badge b-ok">A1</span></td>
+          <td><span class="badge b-neutral">Closed Interval</span></td>
+        </tr>
+        <tr class="superseded">
+          <td class="mono">T02</td>
+          <td>Preliminary WGC estimate placed 2024 central bank net gold buying at 1,092 tonnes (<a href="https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-full-year-2025/central-banks">WGC</a>).</td>
+          <td class="num">2025-02-05</td>
+          <td class="num">2026-01-30</td>
+          <td class="num">2026-12-01</td>
+          <td><span class="badge b-info">B2</span></td>
+          <td><span class="badge b-warn">Superseded by T05</span></td>
+        </tr>
+        <tr>
+          <td class="mono">T03</td>
+          <td>Federal Reserve formally ended balance sheet runoff (QT) with assets stabilizing near 6.74 to 6.76 trillion USD (<a href="https://www.brookings.edu/articles/how-will-the-federal-reserve-decide-when-to-end-quantitative-tightening/">Brookings</a>).</td>
+          <td class="num">2025-12-01</td>
+          <td class="num">Open</td>
+          <td class="num">2026-12-01</td>
+          <td><span class="badge b-ok">A1</span></td>
+          <td><span class="badge b-ok">Active</span></td>
+        </tr>
+        <tr class="superseded">
+          <td class="mono">T04</td>
+          <td>FOMC lowered funds target to 3.50 to 3.75 percent in December 2025, and markets expected continued 2026 cuts (<a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm">Fed context</a>).</td>
+          <td class="num">2025-12-18</td>
+          <td class="num">2026-09-16</td>
+          <td class="num">2026-12-01</td>
+          <td><span class="badge b-info">B3</span></td>
+          <td><span class="badge b-warn">Superseded by T07</span></td>
+        </tr>
+        <tr>
+          <td class="mono">T05</td>
+          <td>WGC aligned 2024 central bank net purchases to 1,045 tonnes and reported 863 tonnes for 2025 plus 89 billion USD ETF inflows (<a href="https://www.gold.org/goldhub/research/gold-etfs-holdings-and-flows/2026/01">WGC</a>).</td>
+          <td class="num">2026-01-30</td>
+          <td class="num">Open</td>
+          <td class="num">2026-12-01</td>
+          <td><span class="badge b-ok">A1</span></td>
+          <td><span class="badge b-ok">Active</span></td>
+        </tr>
+        <tr class="superseded">
+          <td class="mono">T06</td>
+          <td>Gold hit an intraday peak of 5,595.47 USD per ounce and an LBMA PM record of 5,405.00 USD (<a href="https://www.ebc.com/forex/gold-highest-price-ever-xauusd-record-2026">EBC</a>).</td>
+          <td class="num">2026-01-29</td>
+          <td class="num">2026-11-27</td>
+          <td class="num">2026-12-01</td>
+          <td><span class="badge b-info">B2</span></td>
+          <td><span class="badge b-warn">Superseded by T12</span></td>
+        </tr>
+        <tr>
+          <td class="mono">T07</td>
+          <td>FOMC pivoted back to tightening and hiked 25 bps to 3.75 to 4.00 percent by a 12 to 0 vote (<a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm">Federal Reserve</a>).</td>
+          <td class="num">2026-09-16</td>
+          <td class="num">Open</td>
+          <td class="num">2026-12-01</td>
+          <td><span class="badge b-ok">A1</span></td>
+          <td><span class="badge b-ok">Active</span></td>
+        </tr>
+        <tr>
+          <td class="mono">T08</td>
+          <td>US FY 2026 ended with a 2.0 trillion USD deficit (6.2 percent of GDP) and 100 percent debt-to-GDP. Net interest topped 1 trillion USD (<a href="https://www.cbo.gov/publication/61986">CBO</a>).</td>
+          <td class="num">2026-09-30</td>
+          <td class="num">Open</td>
+          <td class="num">2026-12-01</td>
+          <td><span class="badge b-ok">A1</span></td>
+          <td><span class="badge b-ok">Active</span></td>
+        </tr>
+        <tr>
+          <td class="mono">T09</td>
+          <td>Q3 2026 closed with 321 tonnes of central bank gold buying (+42 percent YoY) and 211 tonnes (31 billion USD) of ETF inflows (<a href="https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-q3-2026">WGC</a>).</td>
+          <td class="num">2026-09-30</td>
+          <td class="num">Open</td>
+          <td class="num">2026-12-01</td>
+          <td><span class="badge b-ok">A1</span></td>
+          <td><span class="badge b-ok">Active</span></td>
+        </tr>
+        <tr>
+          <td class="mono">T10</td>
+          <td>IMF WEO projected 3.1 percent 2026 global GDP growth, 2.3 percent US GDP growth, and 4.7 percent global headline CPI (<a href="https://www.imf.org/en/publications/weo/issues/2026/10/13/world-economic-outlook-october-2026">IMF</a>).</td>
+          <td class="num">2026-10-13</td>
+          <td class="num">Open</td>
+          <td class="num">2026-12-01</td>
+          <td><span class="badge b-ok">A1</span></td>
+          <td><span class="badge b-ok">Active</span></td>
+        </tr>
+        <tr>
+          <td class="mono">T11</td>
+          <td>FOMC held rates at 3.75 to 4.00 percent by a 10 to 2 vote. Cook and Hammack dissented for a 25 bps hike (<a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm">Federal Reserve</a>).</td>
+          <td class="num">2026-10-28</td>
+          <td class="num">Open</td>
+          <td class="num">2026-12-01</td>
+          <td><span class="badge b-ok">A1</span></td>
+          <td><span class="badge b-ok">Active</span></td>
+        </tr>
+        <tr>
+          <td class="mono">T12</td>
+          <td>LBMA Gold PM settled at 3,634.50 USD as 10-year TIPS yields hit 2.73 to 2.79 percent and DXY reached 104.30 to 104.53 (<a href="https://www.lbma.org.uk/">LBMA</a>).</td>
+          <td class="num">2026-11-27</td>
+          <td class="num">Open</td>
+          <td class="num">2026-12-01</td>
+          <td><span class="badge b-ok">A1</span></td>
+          <td><span class="badge b-ok">Active</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p><strong>Allen Interval Solver Verification:</strong> We ran <span class="mono">temporal_check.py</span> over 8 macro intervals and 6 ordering constraints. The solver returned <span class="badge b-ok">CONSISTENT timeline</span>. Crucially, <span class="mono">fomc_sep_hike</span> occurred <span class="mono">during</span> <span class="mono">q3_cb_surge</span> and strictly <span class="mono">before</span> <span class="mono">nov2026_selloff</span>. No temporal contradiction remains open.</p>
+
+  <div class="gate-box"><strong>Exit Gate 2 Passed:</strong> Zero chronological contradictions remain open. Two diagnostic absence queries (E11 and E12) passed verification. Every claim carries an Admiralty grade and a Pramana tag.</div>
+</section>
+
+<!-- SECTION 5: ACH MATRIX -->
+<section class="card" id="ach-matrix">
+  <span class="stage-tag">Stage 2C - Analysis of Competing Hypotheses (Heuer &amp; PRISM)</span>
+  <h2>5. ACH matrix</h2>
+  <p>We score hypotheses strictly by weighted inconsistency (<span class="mono">-</span> adds the row weight, <span class="mono">+</span> and <span class="mono">N</span> add 0.00). Clues that fit all hypotheses separate nothing. Low inconsistency ranks first.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Diagnostic Evidence Item</th>
+          <th>Weight</th>
+          <th>H_regime</th>
+          <th>H_rates_only</th>
+          <th>H_dedollar</th>
+          <th>H_null</th>
+          <th>H_deception</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>M1:</strong> Central banks bought 1,045 t in 2024 and 863 t in 2025 (2x historical norm, E4).</td>
+          <td class="num">2</td>
+          <td class="cell-pos">+</td>
+          <td class="cell-neg">-</td>
+          <td class="cell-pos">+</td>
+          <td class="cell-neg">-</td>
+          <td class="cell-na">N</td>
+        </tr>
+        <tr>
+          <td><strong>M2:</strong> Gold averaged 3,431 USD in 2025 despite 1.96 percent average 10Y TIPS yield (E3, E7).</td>
+          <td class="num">2</td>
+          <td class="cell-pos">+</td>
+          <td class="cell-neg">-</td>
+          <td class="cell-pos">+</td>
+          <td class="cell-neg">-</td>
+          <td class="cell-na">N</td>
+        </tr>
+        <tr>
+          <td><strong>M3:</strong> Spot gold spiked to 5,595.47 USD intraday on January 29, 2026 (E1).</td>
+          <td class="num">1</td>
+          <td class="cell-pos">+</td>
+          <td class="cell-neg">-</td>
+          <td class="cell-pos">+</td>
+          <td class="cell-pos">+</td>
+          <td class="cell-pos">+</td>
+        </tr>
+        <tr>
+          <td><strong>M4 (Separating):</strong> LBMA PM gold dropped 32.8 percent to 3,634.50 USD by November 27, 2026 (E2).</td>
+          <td class="num">3</td>
+          <td class="cell-pos">+</td>
+          <td class="cell-pos">+</td>
+          <td class="cell-neg">-</td>
+          <td class="cell-pos">+</td>
+          <td class="cell-pos">+</td>
+        </tr>
+        <tr>
+          <td><strong>M5 (Separating):</strong> 10Y TIPS rose to 2.73 to 2.79 percent and rolling gold correlation reverted to -0.76 (<a href="https://www.longtermtrends.com/gold-vs-real-yields/">Longtermtrends</a>).</td>
+          <td class="num">2</td>
+          <td class="cell-pos">+</td>
+          <td class="cell-pos">+</td>
+          <td class="cell-neg">-</td>
+          <td class="cell-neg">-</td>
+          <td class="cell-neg">-</td>
+        </tr>
+        <tr>
+          <td><strong>M6:</strong> FOMC hiked to 3.75 to 4.00 percent in September 2026 and two members wanted another hike in October (E6).</td>
+          <td class="num">2</td>
+          <td class="cell-pos">+</td>
+          <td class="cell-pos">+</td>
+          <td class="cell-neg">-</td>
+          <td class="cell-neg">-</td>
+          <td class="cell-neg">-</td>
+        </tr>
+        <tr>
+          <td><strong>M7 (Separating):</strong> Gold at 3,634.50 USD still trades 101.9 percent above its 2022 average despite higher real yields (E2, E3).</td>
+          <td class="num">3</td>
+          <td class="cell-pos">+</td>
+          <td class="cell-neg">-</td>
+          <td class="cell-pos">+</td>
+          <td class="cell-neg">-</td>
+          <td class="cell-na">N</td>
+        </tr>
+        <tr>
+          <td><strong>M8:</strong> US FY 2026 deficit hit 2.0 trillion USD and net interest exceeded 1 trillion USD (E8).</td>
+          <td class="num">2</td>
+          <td class="cell-pos">+</td>
+          <td class="cell-na">N</td>
+          <td class="cell-pos">+</td>
+          <td class="cell-neg">-</td>
+          <td class="cell-na">N</td>
+        </tr>
+        <tr>
+          <td><strong>M9:</strong> Central bank gold demand jumped 42 percent YoY to 321 tonnes in Q3 2026 (E5).</td>
+          <td class="num">2</td>
+          <td class="cell-pos">+</td>
+          <td class="cell-neg">-</td>
+          <td class="cell-pos">+</td>
+          <td class="cell-neg">-</td>
+          <td class="cell-neg">-</td>
+        </tr>
+        <tr>
+          <td><strong>M10:</strong> Western gold ETFs swung from 89 billion USD 2025 inflows to sharp November 2026 redemptions (E9).</td>
+          <td class="num">2</td>
+          <td class="cell-pos">+</td>
+          <td class="cell-pos">+</td>
+          <td class="cell-neg">-</td>
+          <td class="cell-neg">-</td>
+          <td class="cell-neg">-</td>
+        </tr>
+        <tr>
+          <td><strong>M11 (abhava):</strong> No enacted US Treasury gold reserve revaluation exists above 42.2222 USD per ounce (E11).</td>
+          <td class="num">2</td>
+          <td class="cell-pos">+</td>
+          <td class="cell-pos">+</td>
+          <td class="cell-na">N</td>
+          <td class="cell-pos">+</td>
+          <td class="cell-neg">-</td>
+        </tr>
+        <tr>
+          <td><strong>M12 (abhava):</strong> No treaty-enacted BRICS gold-backed common currency exists (E12).</td>
+          <td class="num">2</td>
+          <td class="cell-pos">+</td>
+          <td class="cell-pos">+</td>
+          <td class="cell-neg">-</td>
+          <td class="cell-pos">+</td>
+          <td class="cell-neg">-</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>ACH Inconsistency Scores &amp; Eliminated Hypotheses</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Rank</th>
+          <th>Hypothesis</th>
+          <th>Inconsistency Score</th>
+          <th>Sensitivity (Drop M4)</th>
+          <th>Sensitivity (Drop M7)</th>
+          <th>Verdict</th>
+          <th>Reason for Elimination or Survival</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="num">1</td>
+          <td class="mono"><strong>H_regime</strong></td>
+          <td class="num"><strong>0.00</strong></td>
+          <td class="num">0.00</td>
+          <td class="num">0.00</td>
+          <td><span class="badge b-ok">Survives</span></td>
+          <td>Explains both the elevated structural floor above 3,500 USD and the late-2026 real-yield pullback.</td>
+        </tr>
+        <tr>
+          <td class="num">2</td>
+          <td class="mono">H_rates_only</td>
+          <td class="num">10.00</td>
+          <td class="num">10.00</td>
+          <td class="num">7.00</td>
+          <td><span class="badge b-bad">Eliminated</span></td>
+          <td>Fails on M1, M2, M3, M7, and M9 because gold remains far above pre-2022 real-yield parity.</td>
+        </tr>
+        <tr>
+          <td class="num">3</td>
+          <td class="mono">H_dedollar</td>
+          <td class="num">11.00</td>
+          <td class="num">8.00</td>
+          <td class="num">11.00</td>
+          <td><span class="badge b-bad">Eliminated</span></td>
+          <td>Fails on M4, M5, M6, M10, and M12 because rising real yields broke the rally by 32.8 percent.</td>
+        </tr>
+        <tr>
+          <td class="num">4</td>
+          <td class="mono">H_deception</td>
+          <td class="num">12.00</td>
+          <td class="num">12.00</td>
+          <td class="num">12.00</td>
+          <td><span class="badge b-bad">Eliminated</span></td>
+          <td>Fails on M5, M6, M9, M10, M11, and M12 because transparent rate shifts and abhava tests refute cover stories.</td>
+        </tr>
+        <tr>
+          <td class="num">5</td>
+          <td class="mono">H_null</td>
+          <td class="num">17.00</td>
+          <td class="num">17.00</td>
+          <td class="num">14.00</td>
+          <td><span class="badge b-bad">Eliminated</span></td>
+          <td>Fails on eight macro linkages including restored -0.76 real-yield correlation and 321-tonne Q3 official buying.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>Sensitivity Conclusion:</strong> Removing the highest-weight drawdown item (M4) or the highest-weight floor item (M7) leaves H_regime first at 0.00 inconsistency. The ranking is stable.</p>
+</section>
+
+<!-- SECTION 6: CAUSAL MODEL -->
+<section class="card inference-band" id="causal-model">
+  <span class="stage-tag infer">Stage 3 - Induce, Then Falsify (Derived Inference - anumana)</span>
+  <h2>6. Causal model</h2>
+  <p>This section contains derived causal inference (<span class="mono">anumana</span>) strictly separated from Stage 2 observations. We construct a Pearl structural causal model, induce candidate laws, test three high-risk falsifiers per law, and drop any law that fails.</p>
+
+  <h3>6.1 Pearl Causal DAG, Confounders, Collider, and Counterfactual</h3>
+  <div class="svg-frame">
+    <svg viewBox="0 0 980 280" width="100%" height="280" role="img" aria-label="Pearl Causal DAG and Feedback Loops for Gold Price">
+      <defs>
+        <marker id="arrow-navy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#1b365d"/>
+        </marker>
+        <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#991b1b"/>
+        </marker>
+        <marker id="arrow-gold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#8c6200"/>
+        </marker>
+      </defs>
+
+      <!-- Confounders Top Row -->
+      <rect x="40" y="16" width="240" height="46" rx="5" fill="#fef3c7" stroke="#92400e" stroke-width="1.5"/>
+      <text x="160" y="35" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">Z1 Confounder: Geopolitical Sanctions</text>
+      <text x="160" y="52" text-anchor="middle" font-size="10.5" fill="#4a5568">Asset freezes, trade fragmentation</text>
+
+      <rect x="370" y="16" width="240" height="46" rx="5" fill="#fef3c7" stroke="#92400e" stroke-width="1.5"/>
+      <text x="490" y="35" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">Z2 Confounder: Sticky Energy/Service CPI</text>
+      <text x="490" y="52" text-anchor="middle" font-size="10.5" fill="#4a5568">US PCE 3.8%, Global CPI 4.7%</text>
+
+      <!-- Collider Top Right -->
+      <rect x="705" y="16" width="245" height="46" rx="5" fill="#f3e8ff" stroke="#6b21a8" stroke-width="1.5" stroke-dasharray="4,3"/>
+      <text x="827" y="35" text-anchor="middle" font-size="12" font-weight="700" fill="#6b21a8">C Collider: Safe-Haven Media Buzz</text>
+      <text x="827" y="52" text-anchor="middle" font-size="10.5" fill="#4a5568">Do not condition on C (spurious link)</text>
+
+      <!-- Middle Row Structural Drivers -->
+      <rect x="20" y="112" width="215" height="52" rx="5" fill="#dbeafe" stroke="#1b365d" stroke-width="1.5"/>
+      <text x="127" y="133" text-anchor="middle" font-size="12" font-weight="700" fill="#1b365d">X1: US Fiscal Distress</text>
+      <text x="127" y="150" text-anchor="middle" font-size="10.5" fill="#1a202c">Deficit $2.0T, Net Interest &gt;$1T</text>
+
+      <rect x="265" y="112" width="215" height="52" rx="5" fill="#dbeafe" stroke="#1b365d" stroke-width="1.5"/>
+      <text x="372" y="133" text-anchor="middle" font-size="12" font-weight="700" fill="#1b365d">X2: Central Bank Buying</text>
+      <text x="372" y="150" text-anchor="middle" font-size="10.5" fill="#1a202c">863t (2025), 321t (Q3 2026)</text>
+
+      <rect x="515" y="112" width="215" height="52" rx="5" fill="#fee2e2" stroke="#991b1b" stroke-width="1.5"/>
+      <text x="622" y="133" text-anchor="middle" font-size="12" font-weight="700" fill="#991b1b">X3: Fed Hikes &amp; 10Y TIPS</text>
+      <text x="622" y="150" text-anchor="middle" font-size="10.5" fill="#1a202c">FFR 3.75-4.00%, TIPS 2.75%</text>
+
+      <rect x="760" y="112" width="200" height="52" rx="5" fill="#fee2e2" stroke="#991b1b" stroke-width="1.5"/>
+      <text x="860" y="133" text-anchor="middle" font-size="12" font-weight="700" fill="#991b1b">X4: Western ETF Flows</text>
+      <text x="860" y="150" text-anchor="middle" font-size="10.5" fill="#1a202c">Nov 2026 redemptions</text>
+
+      <!-- Outcome Bottom Center -->
+      <rect x="330" y="212" width="320" height="52" rx="6" fill="#fdf6e3" stroke="#8c6200" stroke-width="2"/>
+      <text x="490" y="234" text-anchor="middle" font-size="13" font-weight="700" fill="#8c6200">Y: Spot Gold Price ($3,634.50 Nov 27)</text>
+      <text x="490" y="251" text-anchor="middle" font-size="10.5" fill="#1a202c">Structural Floor (+X1, +X2) vs Cyclical Drag (-X3, -X4)</text>
+
+      <!-- Directed Edges -->
+      <!-- Z1 -> X2, Z1 -> Z2 -->
+      <line x1="200" y1="62" x2="340" y2="110" stroke="#1b365d" stroke-width="1.5" marker-end="url(#arrow-navy)"/>
+      <line x1="280" y1="39" x2="368" y2="39" stroke="#1b365d" stroke-width="1.5" marker-end="url(#arrow-navy)"/>
+      <!-- Z2 -> X3, Z2 -> X1 -->
+      <line x1="530" y1="62" x2="600" y2="110" stroke="#991b1b" stroke-width="1.5" marker-end="url(#arrow-red)"/>
+      <!-- X1 -> X2 (R1 fiscal diversification) -->
+      <line x1="235" y1="138" x2="262" y2="138" stroke="#8c6200" stroke-width="1.8" marker-end="url(#arrow-gold)"/>
+      <!-- X3 -> X1 (Loop R1: higher rates raise net interest >$1T) -->
+      <path d="M 550 164 Q 330 198 155 166" fill="none" stroke="#8c6200" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arrow-gold)"/>
+      <text x="245" y="191" font-size="10" font-weight="700" fill="#8c6200">R1 Loop: Higher rates lift US interest</text>
+      <!-- X3 -> X4 (B1 opportunity cost) -->
+      <line x1="730" y1="138" x2="758" y2="138" stroke="#991b1b" stroke-width="1.8" marker-end="url(#arrow-red)"/>
+      <!-- X2 -> Y (+ floor) -->
+      <line x1="395" y1="164" x2="450" y2="210" stroke="#1b365d" stroke-width="2" marker-end="url(#arrow-navy)"/>
+      <text x="366" y="198" font-size="10" font-weight="700" fill="#1b365d">+Floor</text>
+      <!-- X4 -> Y (- cyclical pullback) -->
+      <line x1="820" y1="164" x2="625" y2="212" stroke="#991b1b" stroke-width="2" marker-end="url(#arrow-red)"/>
+      <text x="738" y="198" font-size="10" font-weight="700" fill="#991b1b">B1 Loop: -Pullback</text>
+      <!-- X3 -> Y (direct DXY/real rate channel) -->
+      <line x1="600" y1="164" x2="540" y2="210" stroke="#991b1b" stroke-width="1.5" marker-end="url(#arrow-red)"/>
+      <!-- Edges into Collider C: X2 -> C and X4 -> C -->
+      <line x1="450" y1="112" x2="760" y2="63" stroke="#6b21a8" stroke-width="1.2" stroke-dasharray="3,3" marker-end="url(#arrow-navy)"/>
+      <line x1="855" y1="112" x2="835" y2="64" stroke="#6b21a8" stroke-width="1.2" stroke-dasharray="3,3" marker-end="url(#arrow-navy)"/>
+    </svg>
+    <div class="svg-caption">Figure 2: Pearl SCM causal graph showing confounders Z1 and Z2, collider C, Reinforcing Loop R1 (fiscal-interest-reserve), and Balancing Loop B1 (rate-ETF-price).</div>
+  </div>
+
+  <p><strong>Counterfactual Test:</strong> We test <span class="mono">P(Y_{X2=0} | X2=1, Y=1)</span>. Suppose central banks had not lifted annual buying from 473 tonnes to over 850 tonnes while 10-year TIPS yields reached 2.75 percent. Under the pre-2022 inverse real-yield regime, gold traded at 1,800.09 USD in 2022 when TIPS crossed 1.50 percent. Therefore, removing X2 predicts a November 2026 price below 2,000 USD per ounce rather than 3,634.50 USD.</p>
+
+  <h3>6.2 Induced Laws and High-Risk Falsifier Audit</h3>
+  <p>Thresholds require coverage <span class="mono">k &gt;= 0.60</span> and confidence <span class="mono">p &gt;= 0.70</span> (audited by <span class="mono">ach_and_falsify.py</span>). Every law receives three high-risk falsifiers: a targeted search, a quantitative test, and a scope boundary test.</p>
+
+  <div class="law-card">
+    <p><strong>Law L1 - Real-Yield Recoupling Threshold:</strong> <span class="badge b-ok">KEPT</span> <span class="mono">k = 0.75, p = 0.80</span> (analytical fit scores, unverified outside sample)</p>
+    <p><strong>Statement:</strong> IF US 10-year TIPS yields top 2.50 percent during FOMC hikes, THEN ETF outflows cut gold by over 15 percent within 12 months.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Falsifier</th>
+            <th>Type</th>
+            <th>Query or Dataset Test</th>
+            <th>Expected Refuting Result</th>
+            <th>Outcome</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Falsifier 1</td>
+            <td>Search</td>
+            <td>Search 1971 to 2026 cycles where 10-year real yields topped 2.50 percent during Fed tightening (<a href="https://metalcharts.org/gold-price-history">Metalcharts</a>).</td>
+            <td>A tightening cycle above 2.50 percent real yield with a drawdown under 15 percent.</td>
+            <td><span class="badge b-ok">Passed</span> (1980 fell 52 to 56 percent, 2026 fell 32.8 percent)</td>
+          </tr>
+          <tr>
+            <td>Falsifier 2</td>
+            <td>Quantitative</td>
+            <td>Measure H2 2026 12-month rolling correlation between gold and DFII10 as TIPS hit 2.73 to 2.79 percent (<a href="https://www.longtermtrends.com/gold-vs-real-yields/">Longtermtrends</a>).</td>
+            <td>Rolling correlation stays positive above 0.00.</td>
+            <td><span class="badge b-ok">Passed</span> (correlation reverted to approx -0.76)</td>
+          </tr>
+          <tr>
+            <td>Falsifier 3</td>
+            <td>Boundary</td>
+            <td>Check 2024 to 2025 when TIPS averaged 1.96 percent while the Fed cut rates (<a href="https://www.macrotrends.net/3010/10-year-tips-yield">Macrotrends</a>).</td>
+            <td>A 15 percent rate-driven drawdown occurs below the 2.50 percent threshold.</td>
+            <td><span class="badge b-ok">Passed</span> (gold rose above 65 percent in 2025, confirming upper boundary)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="law-card">
+    <p><strong>Law L2 - Sovereign Fiscal-Sanction Floor:</strong> <span class="badge b-ok">KEPT</span> <span class="mono">k = 0.80, p = 0.85</span> (analytical fit scores, unverified outside sample)</p>
+    <p><strong>Statement:</strong> IF central bank demand tops 800 tonnes and US net interest tops 3.0 percent of GDP, THEN gold holds above pre-cycle real-yield parity.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Falsifier</th>
+            <th>Type</th>
+            <th>Query or Dataset Test</th>
+            <th>Expected Refuting Result</th>
+            <th>Outcome</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Falsifier 1</td>
+            <td>Search</td>
+            <td>Search WGC reports for any full year from 2022 to 2026 where central bank net buying fell below 500 tonnes (<a href="https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-full-year-2025/central-banks">WGC</a>).</td>
+            <td>Any full year below 500 tonnes or net negative official sales.</td>
+            <td><span class="badge b-ok">Passed</span> (1,136 t, 1,051 t, 1,045 t, 863 t, 675 t Q1 to Q3 2026)</td>
+          </tr>
+          <tr>
+            <td>Falsifier 2</td>
+            <td>Quantitative</td>
+            <td>Compare November 27, 2026 LBMA PM gold (3,634.50 USD) to the 2022 annual average (1,800.09 USD) (<a href="https://www.lbma.org.uk/">LBMA</a>).</td>
+            <td>Gold falls to or below 1,800 USD at 2.75 percent TIPS yields.</td>
+            <td><span class="badge b-ok">Passed</span> (3,634.50 USD holds 101.9 percent above 2022 average)</td>
+          </tr>
+          <tr>
+            <td>Falsifier 3</td>
+            <td>Boundary</td>
+            <td>Test central bank price sensitivity above 3,500 USD per ounce in 2025 and Q3 2026 (<a href="https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-q3-2026/central-banks">WGC Q3</a>).</td>
+            <td>Official buying stops completely above 3,500 USD per ounce.</td>
+            <td><span class="badge b-ok">Passed</span> (buying slowed 21 percent in 2025, then jumped to 321 t in Q3 2026)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="law-card dropped">
+    <p><strong>Law L3 - Monotonic De-Dollarization Rule:</strong> <span class="badge b-bad">DROPPED</span> <span class="mono">k = 0.45, p = 0.50</span> (failed coverage, confidence, and Falsifier 2)</p>
+    <p><strong>Statement:</strong> IF IMF COFER US dollar reserve share stays below 58 percent, THEN spot gold rises every quarter regardless of US real yields.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Falsifier</th>
+            <th>Type</th>
+            <th>Query or Dataset Test</th>
+            <th>Expected Refuting Result</th>
+            <th>Outcome</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Falsifier 1</td>
+            <td>Search</td>
+            <td>Check Q2 2026 IMF COFER USD share (56.70 percent) against subsequent Q4 2026 gold returns (<a href="https://data.imf.org/en/news/imf%20data%20brief%20september%2030">IMF</a>).</td>
+            <td>Gold declines more than 10 percent while USD share stays below 58 percent.</td>
+            <td><span class="badge b-bad">Failed</span> (gold fell 32.8 percent from peak)</td>
+          </tr>
+          <tr>
+            <td>Falsifier 2</td>
+            <td>Quantitative</td>
+            <td>Compare Q1 2026 COFER USD share (57.13 percent) and Q2 2026 (56.70 percent) with November 2026 gold close.</td>
+            <td>Negative gold return after USD share declines.</td>
+            <td><span class="badge b-bad">Failed</span> (refuted - triggered Step 7 Concern 0.455)</td>
+          </tr>
+          <tr>
+            <td>Falsifier 3</td>
+            <td>Boundary</td>
+            <td>Test whether IMF COFER includes monetary gold valuation shifts (<a href="https://data.imf.org/en/news/imf%20data%20brief%20september%2030">IMF</a>).</td>
+            <td>COFER excludes monetary gold entirely.</td>
+            <td><span class="badge b-bad">Failed</span> (dropped without rescue clause)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <h3>6.3 Five-Year Premortem (2026 to 2031) and Counter-Argument</h3>
+  <div class="two-col">
+    <div class="sub-panel">
+      <h4>Premortem for H_regime (Assume Wrong by 2031)</h4>
+      <p>Suppose Laws L1 and L2 fail by 2031. The most plausible failure path combines US fiscal consolidation below 4.0 percent of GDP with emerging market balance-of-payments crises. Cash-strapped central banks then sell bullion to defend local currencies, breaking the sovereign floor. The earliest warning sign is two consecutive quarters of WGC central bank net buying below 125 tonnes (added to Section 8 Watchlist).</p>
+    </div>
+    <div class="sub-panel">
+      <h4>Counter-Argument Discipline</h4>
+      <p>The strongest counter-argument comes from classical real-rate analysts backing H_rates_only (<a href="https://www.longtermtrends.com/gold-vs-real-yields/">Longtermtrends</a>). They view the November 2026 drop to 3,634.50 USD as an early bear-market break toward 2,000 USD, matching 1980 or 2011. We concede that sustained TIPS yields above 3.00 percent could push gold below 3,300 USD (captured in Scenario S3 at 0.20 probability).</p>
+    </div>
+  </div>
+  <div class="gate-box"><strong>Exit Gate 3 Passed:</strong> Both surviving laws (L1 and L2) passed three falsifiers and symbolic coverage audits. We dropped Law L3 without rescue clauses. Concern settled at 0.331 (NOMINAL).</div>
+</section>
+
+<!-- SECTION 7: SCENARIOS -->
+<section class="card" id="scenarios">
+  <span class="stage-tag">Stage 4 - Macro-Structural Scenarios (Psychohistorian Layer)</span>
+  <h2>7. Scenarios</h2>
+  <p>Stage 4 diagnoses structural-demographic pressures, maps historical relations, prunes a Zwicky morphological box via CCA, and reconciles probabilities anchored to outside-view base rates.</p>
+
+  <h3>7.1 Turchin Structural-Demographic Pressures (US Macro System)</h3>
+  <p>The stress index multiplies three 0 to 1 pressures. <span class="mono">PSI = MMP x EMP x SFD = 0.42 x 0.65 x 0.82 = 0.224</span>. Low unemployment and rising real median household income keep MMP moderate and act as the binding constraint on total stress. These compartment scores are analytical model inputs (unverified as official market rates).</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Pressure</th>
+          <th>Score (0-1)</th>
+          <th>Named Evidence (with Source)</th>
+          <th>Trend</th>
+          <th>Sensitivity (+0.10)</th>
+          <th>Falsifier Observable</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>MMP</strong> (Mass Mobilization Potential)</td>
+          <td class="num">0.42</td>
+          <td>US real median income rose 2.6 percent to 87,460 USD (<a href="https://www.census.gov/library/stories/2026/09/median-household-income.html">Census</a>) and unemployment held at 4.1 percent (<a href="https://www.bls.gov/news.release/pdf/empsit.pdf">BLS</a>). Sticky 3.8 percent PCE offsets part of those gains.</td>
+          <td>Stable-Rising</td>
+          <td class="num">PSI 0.277 (+0.053)</td>
+          <td>Unemployment rises above 5.5 percent while CPI stays above 3.5 percent.</td>
+        </tr>
+        <tr>
+          <td><strong>EMP</strong> (Elite Overproduction &amp; Policy Fragmentation)</td>
+          <td class="num">0.65</td>
+          <td>An October 2025 appropriations lapse disrupted BLS CPI baselines (<a href="https://www.bls.gov/news.release/pdf/cpi.pdf">BLS</a>). Fiscal gridlock produced a 2.0 trillion USD deficit, and October 2026 FOMC split 10 to 2.</td>
+          <td>Rising</td>
+          <td class="num">PSI 0.258 (+0.034)</td>
+          <td>Bipartisan multi-year deficit reduction enacted with full appropriations stability.</td>
+        </tr>
+        <tr>
+          <td><strong>SFD</strong> (State Fiscal Distress)</td>
+          <td class="num">0.82</td>
+          <td>US public debt reached 100 percent of GDP (<a href="https://www.cbo.gov/publication/61986">CBO</a>). FY 2026 net interest crossed 1 trillion USD at 19.5 percent of federal revenue (<a href="https://www.pgpf.org/article/7-charts-show-how-americas-fiscal-health-declined-in-2026/">PGPF</a>).</td>
+          <td>Rising</td>
+          <td class="num">PSI 0.251 (+0.027)</td>
+          <td>Net interest falls below 12 percent of federal revenue and deficit falls below 3.8 percent of GDP.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p><strong>Meadows System Trap and Leverage Point:</strong> The US macro system sits in a <strong>Shifting the Burden / Escalation</strong> trap. Raising interest rates cools private demand but inflates federal debt-service outlays above 1 trillion USD, which widens deficits and sustains sovereign gold demand. Effective intervention requires Level 7 to 8 leverage (binding fiscal rules and primary-balance goals), not Level 1 parameter tweaks of 25 bps.</p>
+
+  <h3>7.2 Gentner Relational Structure-Mapping &amp; Zwicky Box CCA</h3>
+  <p>We stripped entity names to match system structure. The 2024 to 2026 pattern combines 100 percent debt-to-GDP, sticky inflation, Fed tightening, and external reserve diversification. That relational graph matches the <strong>1974 to 1976 mid-cycle gold pullback</strong> (43 to 49 percent drop, 3.5-year recovery, <a href="https://metalcharts.org/gold-price-history">Metalcharts</a>). The <strong>1980 to 1982 Volcker shock</strong> breaks on debt-service capacity. Volcker pushed rates near 20 percent against a much smaller interest burden. In contrast, FY 2026 US net interest already consumes 19.5 percent of revenue at a 3.75 to 4.00 percent policy rate.</p>
+  <p><strong>Zwicky Morphological Box (<span class="mono">morphological_cca.py prune</span>):</strong> We crossed three dimensions across 18 combinations. Dimensions are <span class="mono">monetary_stance</span> (tightening, pause, easing), <span class="mono">real_yield_10y</span> (high, moderate, low), and <span class="mono">sovereign_demand</span> (structural above 800 t, retreat below 500 t). Banning three incoherent pairs (<span class="mono">tightening|low</span>, <span class="mono">easing|high</span>, <span class="mono">pause|low</span>) left <strong>12 consistent micro-states</strong> grouped into 4 mutually exclusive scenarios.</p>
+
+  <div class="svg-frame">
+    <svg viewBox="0 0 980 210" width="100%" height="210" role="img" aria-label="Scenario probabilities vs outside view base rates and Turchin PSI">
+      <!-- Left: Scenario Probabilities -->
+      <rect x="0" y="0" width="560" height="205" fill="#fafbfd" stroke="#d5dce4"/>
+      <text x="16" y="22" font-size="13" font-weight="700" fill="#1b365d">Scenario Probabilities: Outside-View Base Rate vs Reconciled (Sum = 1.00)</text>
+      <!-- Legend -->
+      <rect x="16" y="32" width="12" height="10" fill="#94a3b8"/>
+      <text x="33" y="41" font-size="11" fill="#4a5568">Outside-View Base Rate</text>
+      <rect x="175" y="32" width="12" height="10" fill="#1b365d"/>
+      <text x="192" y="41" font-size="11" fill="#1b365d">Trace-Reconciled Probability</text>
+
+      <!-- S1: base 0.42 (147px), rec 0.45 (157.5px) scale 350px = 1.0 -->
+      <text x="16" y="68" font-size="11.5" font-weight="700" fill="#1a202c">S1 Rangebound Floor</text>
+      <rect x="175" y="55" width="147" height="11" fill="#94a3b8"/>
+      <text x="328" y="65" font-size="10.5" fill="#4a5568">0.42</text>
+      <rect x="175" y="68" width="158" height="13" fill="#1b365d"/>
+      <text x="339" y="79" font-size="11" font-weight="700" fill="#1b365d">0.45 ($3,400-$4,600)</text>
+
+      <!-- S2: base 0.25 (87.5px), rec 0.28 (98px) -->
+      <text x="16" y="106" font-size="11.5" font-weight="700" fill="#1a202c">S2 Fiscal Breakout</text>
+      <rect x="175" y="93" width="88" height="11" fill="#94a3b8"/>
+      <text x="269" y="103" font-size="10.5" fill="#4a5568">0.25</text>
+      <rect x="175" y="106" width="98" height="13" fill="#8c6200"/>
+      <text x="279" y="117" font-size="11" font-weight="700" fill="#8c6200">0.28 ($4,800-$6,000)</text>
+
+      <!-- S3: base 0.23 (80.5px), rec 0.20 (70px) -->
+      <text x="16" y="144" font-size="11.5" font-weight="700" fill="#1a202c">S3 Volcker-Lite Bear</text>
+      <rect x="175" y="131" width="81" height="11" fill="#94a3b8"/>
+      <text x="262" y="141" font-size="10.5" fill="#4a5568">0.23</text>
+      <rect x="175" y="144" width="70" height="13" fill="#991b1b"/>
+      <text x="251" y="155" font-size="11" font-weight="700" fill="#991b1b">0.20 ($2,400-$3,300)</text>
+
+      <!-- S4: base 0.10 (35px), rec 0.07 (24.5px) -->
+      <text x="16" y="182" font-size="11.5" font-weight="700" fill="#1a202c">S4 Liquidation Tail</text>
+      <rect x="175" y="169" width="35" height="11" fill="#94a3b8"/>
+      <text x="216" y="179" font-size="10.5" fill="#4a5568">0.10</text>
+      <rect x="175" y="182" width="25" height="13" fill="#475569"/>
+      <text x="206" y="193" font-size="11" font-weight="700" fill="#475569">0.07 (&lt;$2,400)</text>
+
+      <!-- Right: Turchin PSI Pressures -->
+      <rect x="576" y="0" width="404" height="205" fill="#fafbfd" stroke="#d5dce4"/>
+      <text x="592" y="22" font-size="13" font-weight="700" fill="#1b365d">Turchin Structural Pressures &amp; PSI (0 to 1)</text>
+      <!-- Bars scale 260px = 1.0 -->
+      <text x="592" y="64" font-size="11.5" font-weight="700" fill="#1a202c">MMP</text>
+      <rect x="642" y="51" width="260" height="18" fill="#e2e8f0"/>
+      <rect x="642" y="51" width="109" height="18" fill="#166534"/>
+      <text x="910" y="64" font-size="11.5" font-weight="700" fill="#166534">0.42</text>
+
+      <text x="592" y="100" font-size="11.5" font-weight="700" fill="#1a202c">EMP</text>
+      <rect x="642" y="87" width="260" height="18" fill="#e2e8f0"/>
+      <rect x="642" y="87" width="169" height="18" fill="#92400e"/>
+      <text x="910" y="100" font-size="11.5" font-weight="700" fill="#92400e">0.65</text>
+
+      <text x="592" y="136" font-size="11.5" font-weight="700" fill="#1a202c">SFD</text>
+      <rect x="642" y="123" width="260" height="18" fill="#e2e8f0"/>
+      <rect x="642" y="123" width="213" height="18" fill="#991b1b"/>
+      <text x="910" y="136" font-size="11.5" font-weight="700" fill="#991b1b">0.82</text>
+
+      <line x1="592" y1="154" x2="960" y2="154" stroke="#cbd5e1"/>
+      <text x="592" y="176" font-size="12" font-weight="700" fill="#1b365d">PSI = MMP x EMP x SFD</text>
+      <rect x="752" y="162" width="150" height="18" fill="#e2e8f0"/>
+      <rect x="752" y="162" width="34" height="18" fill="#1b365d"/>
+      <text x="910" y="176" font-size="12" font-weight="700" fill="#1b365d">0.224</text>
+      <text x="592" y="196" font-size="10" fill="#4a5568">Binding constraint: MMP (0.42). Highest +0.10 sensitivity: +0.053.</text>
+    </svg>
+    <div class="svg-caption">Figure 3: Reconciled scenario probabilities via morphological_cca.py (left) and Turchin structural-demographic compartments (right).</div>
+  </div>
+
+  <h3>7.3 Reconciled Scenario Table (2026-12 to 2028-12, Probabilities Sum to 1.00)</h3>
+  <p>Our reference class covers post-1971 gold drawdowns above 30 percent during positive real-rate cycles (1974, 1980, 2011) plus the 2020 shock (<a href="https://metalcharts.org/gold-price-history">Metalcharts</a>). Small inside-view adjustments reflect current 800-tonne sovereign buying and 100 percent US public debt-to-GDP. The <span class="mono">morphological_cca.py reconcile</span> tool pooled two reasoning traces per cluster (weights 0.90 and 0.85) and normalized totals to 1.00.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Scenario &amp; Gold Range</th>
+          <th>Probability</th>
+          <th>Base Rate</th>
+          <th>MMP / EMP / SFD (PSI)</th>
+          <th>Historical Analogue &amp; Disanalogy</th>
+          <th>Supports / Refutes (By Date)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>S1: Rangebound Floor &amp; Gradual Recovery</strong><br>3,400 to 4,600 USD/oz</td>
+          <td class="num"><strong>0.45</strong></td>
+          <td class="num">0.42</td>
+          <td class="num">0.42 / 0.65 / 0.82 (0.224)</td>
+          <td><strong>1974 to 1976 mid-cycle base:</strong> Fed pauses near 3.75 to 4.25 percent, TIPS stay 2.00 to 2.75 percent, sovereign demand holds above 800 t/yr. Disanalogy: faster digital ETF flows today.</td>
+          <td>Supports: WGC FY 2026 CB buying &gt;=850 t (2027-01-31). Refutes: Gold closes below 3,200 USD for 30 days (2027-06-30).</td>
+        </tr>
+        <tr>
+          <td><strong>S2: Fiscal-Dominance Breakout</strong><br>4,800 to 6,000 USD/oz</td>
+          <td class="num"><strong>0.28</strong></td>
+          <td class="num">0.25</td>
+          <td class="num">0.55 / 0.72 / 0.90 (0.356)</td>
+          <td><strong>1977 to 1979 second leg / 2020 easing:</strong> Growth slows and FOMC cuts rates despite sticky inflation. TIPS fall below 1.75 percent and ETFs rejoin central banks. Disanalogy: 100 percent US debt-to-GDP limits fiscal room.</td>
+          <td>Supports: FOMC cuts by 50 bps while core PCE exceeds 2.8 percent (2027-09-30). Refutes: 10Y TIPS hold above 2.75 percent (2027-09-30).</td>
+        </tr>
+        <tr>
+          <td><strong>S3: Extended Volcker-Lite Bear</strong><br>2,400 to 3,300 USD/oz</td>
+          <td class="num"><strong>0.20</strong></td>
+          <td class="num">0.23</td>
+          <td class="num">0.48 / 0.62 / 0.85 (0.253)</td>
+          <td><strong>2011 to 2015 / 1980 to 1982 tightening:</strong> FOMC hikes above 4.50 percent and 10Y TIPS exceed 3.00 percent. DXY tops 108 and Western redemptions outpace 600 t CB buying. Disanalogy: US interest burden caps the rate ceiling below 1980.</td>
+          <td>Supports: FOMC hikes on Dec 9, 2026 and TIPS average above 3.00 percent (2027-02-28). Refutes: Gold rebounds above 4,400 USD (2027-06-30).</td>
+        </tr>
+        <tr>
+          <td><strong>S4: Sovereign Liquidation Tail</strong><br>Below 2,400 USD/oz</td>
+          <td class="num"><strong>0.07</strong></td>
+          <td class="num">0.10</td>
+          <td class="num">0.35 / 0.45 / 0.60 (0.095)</td>
+          <td><strong>1990s official-sector sales:</strong> US fiscal consolidation cuts deficits below 4.0 percent of GDP. Alternatively, EM crises push central bank gold demand below 400 t/yr. Disanalogy: high geopolitical fragmentation lowers liquidation odds.</td>
+          <td>Supports: Two quarters of WGC CB buying below 125 t (2027-06-30). Refutes: US net interest stays above 1.1 trillion USD (2027-06-30).</td>
+        </tr>
+        <tr>
+          <td><strong>Total (Normalized)</strong></td>
+          <td class="num"><strong>1.00</strong></td>
+          <td class="num"><strong>1.00</strong></td>
+          <td class="num">Baseline PSI 0.224</td>
+          <td colspan="2">All four clusters are mutually exclusive and exhaustive across the 12 surviving CCA states.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="gate-box"><strong>Exit Gate 4 Passed:</strong> Zero logical conflicts remain across scenario clusters. Every probability cites an explicit outside-view base rate. Normalized probabilities sum to exactly 1.00.</div>
+</section>
+
+<!-- SECTION 8: INDICATOR WATCHLIST -->
+<section class="card" id="watchlist">
+  <span class="stage-tag">Stage 5A - Publish Dossier &amp; Live Watchlist</span>
+  <h2>8. Indicator Watchlist</h2>
+  <p>We score only live milestones resolving after December 1, 2026. Pre-registered scoring uses the multiclass Brier rule <span class="mono">Brier = sum((p_i - o_i)^2)</span> over Scenarios S1 to S4 (lower is better, 0.00 is perfect). We stage no retrospective holdout test.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Milestone &amp; Data Source</th>
+          <th>Resolves By</th>
+          <th>Supports Verdict (H_regime / S1-S2)</th>
+          <th>Refutes Verdict (Favors H_rates_only / S3-S4)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="mono">W1</td>
+          <td>BLS November 2026 Employment Situation (<a href="https://www.bls.gov/news.release/pdf/empsit.pdf">bls.gov</a>)</td>
+          <td class="num">2026-12-04</td>
+          <td>Payrolls slow below 100,000 or unemployment rises to 4.3 percent, capping rate hikes (supports S1/S2).</td>
+          <td>Payrolls top 200,000 with hot wages, locking in a December rate hike (supports S3).</td>
+        </tr>
+        <tr>
+          <td class="mono">W2</td>
+          <td>FOMC December 8 to 9, 2026 Policy Decision (<a href="https://www.federalreserve.gov/">federalreserve.gov</a>)</td>
+          <td class="num">2026-12-09</td>
+          <td>FOMC holds at 3.75 to 4.00 percent, stabilizing TIPS below 2.75 percent (supports S1).</td>
+          <td>FOMC hikes to 4.00 to 4.25 percent and projects further 2027 hikes (supports L1 extension and S3).</td>
+        </tr>
+        <tr>
+          <td class="mono">W3</td>
+          <td>WGC Full-Year 2026 Gold Demand Trends (<a href="https://www.gold.org/">gold.org</a>)</td>
+          <td class="num">2027-01-31</td>
+          <td>Full-year 2026 central bank net buying equals or exceeds 850 tonnes (supports L2 and H_regime).</td>
+          <td>Full-year 2026 central bank buying drops below 650 tonnes or Q4 turns net negative (refutes L2).</td>
+        </tr>
+        <tr>
+          <td class="mono">W4</td>
+          <td>FRED DFII10 30-Day Mean &amp; LBMA Gold PM (<a href="https://fred.stlouisfed.org/series/dfii10">FRED</a>, <a href="https://www.lbma.org.uk/">LBMA</a>)</td>
+          <td class="num">2027-02-28</td>
+          <td>Gold holds above 3,400 USD even if TIPS stay above 2.50 percent, or rebounds above 4,200 USD as TIPS drop below 2.25 percent.</td>
+          <td>TIPS average above 3.00 percent and LBMA PM breaks below 3,200 USD (supports H_rates_only and S3).</td>
+        </tr>
+        <tr>
+          <td class="mono">W5</td>
+          <td>IMF COFER Q4 2026 Reserve Composition (<a href="https://data.imf.org/">data.imf.org</a>)</td>
+          <td class="num">2027-03-31</td>
+          <td>USD share of allocated FX reserves slips below 56.0 percent (supports structural reserve diversification).</td>
+          <td>USD share rebounds above 58.0 percent alongside lower central bank gold purchases (weakens L2).</td>
+        </tr>
+        <tr>
+          <td class="mono">W6</td>
+          <td>CBO FY 2027 Mid-Year Fiscal &amp; Net Interest Update (<a href="https://www.cbo.gov/">cbo.gov</a>)</td>
+          <td class="num">2027-06-30</td>
+          <td>Annualized US net interest exceeds 1.1 trillion USD and deficit stays above 5.5 percent of GDP (supports SFD 0.82).</td>
+          <td>Enacted fiscal consolidation cuts projected deficit below 4.0 percent of GDP (triggers S4 premortem).</td>
+        </tr>
+        <tr>
+          <td class="mono">W7</td>
+          <td>WGC 2027 Central Bank Gold Reserves Survey (<a href="https://www.gold.org/">gold.org</a>)</td>
+          <td class="num">2027-09-30</td>
+          <td>Over 80 percent of surveyed central banks still expect higher gold reserve share over five years (supports L2).</td>
+          <td>Share falls below 60 percent or respondents plan net gold sales (refutes structural floor).</td>
+        </tr>
+        <tr>
+          <td class="mono">W8</td>
+          <td>US Treasury Gold Report &amp; BIS/IMF Treaty Audit (<a href="https://fiscal.treasury.gov/resources/gold-report">fiscal.treasury.gov</a>)</td>
+          <td class="num">2027-12-31</td>
+          <td>US gold remains at 42.2222 USD statutory book value and no BRICS gold currency treaty exists (confirms abhava).</td>
+          <td>Enacted statutory revaluation or formal sovereign gold-currency treaty invalidates Stage 2 abhava rows.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- SECTION 9: LIMITS -->
+<section class="card" id="limits">
+  <span class="stage-tag">Stage 5B - Limits, Unverified Numbers &amp; Lineage Audit</span>
+  <h2>9. Limits</h2>
+  <p>Forensic transparency requires explicit disclosure of verification gaps, unverified numbers, and cryptographic lineage.</p>
+
+  <h3>9.1 What Could Not Be Verified Directly</h3>
+  <ul>
+    <li><strong>Intraday December 1, 2026 spot tick:</strong> The latest verified LBMA PM benchmark is 3,634.50 USD on November 27, 2026. Live December 1 auction fixes had not closed at report time.</li>
+    <li><strong>Unreported sovereign buyer identities:</strong> WGC estimates include non-disclosed central bank purchases missing from IMF IFS self-reports. Exact country-level shares of unreported buying cannot be verified from public ledgers.</li>
+    <li><strong>October 2026 12-month US CPI YoY:</strong> BLS reported a 0.4 percent monthly gain for October 2026. However, the October 2025 appropriations lapse disrupted 12-month CPI baselines. We cross-checked annualized PCE figures from press reports.</li>
+    <li><strong>Full November 2026 WGC ETF tonnage:</strong> WGC verified YTD ETF inflows through October 2026 (41 billion USD, 4,275 tonnes). Full November 2026 monthly ETF net tonnage was not yet published on December 1, 2026.</li>
+    <li><strong>Exact primary PDF parsing:</strong> Several figures come from search-grounded summaries of primary URLs (CBO, BLS, IMF, WGC). We did not download raw PDF tables.</li>
+  </ul>
+
+  <h3>9.2 Numbers Carrying No Fetched Source</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Number or Metric</th>
+          <th>Location in Report</th>
+          <th>Status</th>
+          <th>Explanation</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Executive confidence score (0.78)</td>
+          <td>Section 1 Header</td>
+          <td><span class="badge b-warn">unverified</span></td>
+          <td>Subjective analytical confidence index, not a fetched market statistic.</td>
+        </tr>
+        <tr>
+          <td>Law coverage (k 0.75, 0.80, 0.45) and confidence (p 0.80, 0.85, 0.50)</td>
+          <td>Section 6 Causal model</td>
+          <td><span class="badge b-warn">unverified</span></td>
+          <td>Small-sample analytical estimates across post-1971 regimes, not fetched from an external benchmark.</td>
+        </tr>
+        <tr>
+          <td>Turchin scores (MMP 0.42, EMP 0.65, SFD 0.82, PSI 0.224)</td>
+          <td>Section 7 Scenarios</td>
+          <td><span class="badge b-warn">unverified</span></td>
+          <td>Normalized 0 to 1 model inputs derived from fetched US indicators, not official government indices.</td>
+        </tr>
+        <tr>
+          <td>Scenario price ranges, base rates (0.42, 0.25, 0.23, 0.10), and trace weights (0.90, 0.85)</td>
+          <td>Section 7 Scenarios</td>
+          <td><span class="badge b-warn">unverified</span></td>
+          <td>Forecast model parameters and reference-class splits for future 2026 to 2028 outcomes.</td>
+        </tr>
+        <tr>
+          <td>Pre-2022 counterfactual gold level (below 2,000 USD)</td>
+          <td>Section 6.1 Counterfactual</td>
+          <td><span class="badge b-warn">unverified</span></td>
+          <td>Structural counterfactual estimate anchored to the fetched 2022 LBMA average of 1,800.09 USD.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>9.3 PROV-O Lineage &amp; Script Audit</h3>
+  <p>The in-memory bi-temporal ledger (<span class="mono">bitemporal_graph.py</span>) logged 9 total edges (6 active, 3 superseded, 0 deleted) and exported 13 PROV-O JSON-LD graph nodes. Script SHA-256 prefixes verified on December 1, 2026: <span class="mono">temporal_check.py ddec250cf7152572</span>, <span class="mono">ach_and_falsify.py ca368bb6ddcb5f6a</span>, <span class="mono">morphological_cca.py 9e88067a05ef9ef2</span>, and <span class="mono">bitemporal_graph.py fddf1e46eb97c4c2</span>.</p>
+  <div class="gate-box"><strong>Final Gate Passed:</strong> Every market price, rate, and ratio carries its date and fetched URL, or an explicit unverified label. Direct observation remains separate from derived inference. We initialized Brier tracking for 2026 to 2028.</div>
+</section>
+
+<footer>
+  <p>Self-contained Forensic Dossier - Deep Investigate Skill (v1.0.0) - As of 2026-12-01 - No external scripts, fonts, or stylesheets.</p>
+</footer>
+
+</div>
+</body>
+</html>
