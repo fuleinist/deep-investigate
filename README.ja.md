@@ -222,7 +222,7 @@ python scripts/temporal_check.py --concern 0.10 0.65 0.10 0.95 --lambda 0.35
 | 名探偵コナンの指差しポーズを決めるシャーロック・ホームズ | `assets/brand/logo-8bit.png` | ヘッダーのロゴ |
 | 虫めがねを持つチビ探偵 | `assets/brand/mascot-krea2.png` | 予備のマスコット |
 
-どちらも 512 x 512 の PNG ファイル。マスコットは背景が透明で、Krea 2 Turbo が生成した。
+どちらも 512 x 512 の PNG ファイルで、背景は透明。ヘッダーのロゴは Agnes Image 2.5 Flash が生成し、マスコットは Krea 2 Turbo が生成した。
 
 ## リポジトリ構成
 

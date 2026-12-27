@@ -245,8 +245,8 @@ sample, not as financial advice.
 | Sherlock Holmes in the Detective Conan point | `assets/brand/logo-8bit.png` | Header logo |
 | Chibi detective with a magnifier | `assets/brand/mascot-krea2.png` | Alternate mascot |
 
-Both marks are 512 x 512 PNG files. The mascot has a transparent background. Krea 2 Turbo
-generated the mascot.
+Both marks are 512 x 512 PNG files. Each mark has a transparent background. Agnes Image 2.5
+Flash generated the header logo. Krea 2 Turbo generated the mascot.
 
 ## Repository layout
 
