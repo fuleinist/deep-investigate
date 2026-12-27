@@ -215,6 +215,15 @@ python scripts/temporal_check.py --concern 0.10 0.65 0.10 0.95 --lambda 0.35
 
 这份演示由另一个智能体框架生成，而不是本仓库的作者。请把它当作格式样例，而不是投资建议。
 
+## 品牌标识
+
+| 标识 | 文件 | 用途 |
+|---|---|---|
+| 摆出《名侦探柯南》指认姿势的福尔摩斯 | `assets/brand/logo-8bit.png` | 页首 Logo |
+| 拿放大镜的 Q 版小侦探 | `assets/brand/mascot-krea2.png` | 备用吉祥物 |
+
+两个标识都是 512 x 512 的 PNG 文件。吉祥物背景透明，由 Krea 2 Turbo 生成。
+
 ## 仓库结构
 
 ```text

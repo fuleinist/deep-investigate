@@ -238,6 +238,16 @@ falsifier, and the 13 numbers it could not source.
 A different agent harness produced the demo, not this repository's author. Treat it as a format
 sample, not as financial advice.
 
+## Brand marks
+
+| Mark | File | Use |
+|---|---|---|
+| Sherlock Holmes in the Detective Conan point | `assets/brand/logo-8bit.png` | Header logo |
+| Chibi detective with a magnifier | `assets/brand/mascot-krea2.png` | Alternate mascot |
+
+Both marks are 512 x 512 PNG files. The mascot has a transparent background. Krea 2 Turbo
+generated the mascot.
+
 ## Repository layout
 
 ```text
@@ -250,7 +260,7 @@ deep-investigate/
 ├── scripts/                      four deterministic tools
 ├── assets/
 │   ├── dossier_template.md       output skeleton
-│   ├── brand/                    logo and banner, light and dark
+│   ├── brand/                    logos, pixel marks, and banner
 │   └── screens/                  screenshots of the demo dossier
 ├── examples/                     sample inputs and one full report
 └── LICENSE
